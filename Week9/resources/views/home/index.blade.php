@@ -27,6 +27,7 @@ if (!function_exists('cepatik_format_rupiah')) {
   <!-- Hydrate CepatikDB dengan Data Langsung dari Database SQL Laravel (Eloquent ORM) -->
   <script>
     window.LARAVEL_DB_ORDERS = @json($clientOrders);
+    window.LARAVEL_DB_KIOSKS = @json($daftar_kiosk);
   </script>
   <script src="db/database.js" defer></script>
   <script src="assets/js/script.js" defer></script>
@@ -208,12 +209,10 @@ if (!function_exists('cepatik_format_rupiah')) {
 
               <div class="tracker-quick-suggestions">
                 <span>Coba tiket DB:</span>
-                <button type="button" class="btn-sample-code"
-                  onclick="document.getElementById('inputTiket').value='CPT-8492'; document.getElementById('formTracker').dispatchEvent(new Event('submit'));">CPT-8492</button>
-                <button type="button" class="btn-sample-code"
-                  onclick="document.getElementById('inputTiket').value='CPT-8493'; document.getElementById('formTracker').dispatchEvent(new Event('submit'));">CPT-8493</button>
-                <button type="button" class="btn-sample-code"
-                  onclick="document.getElementById('inputTiket').value='CPT-8494'; document.getElementById('formTracker').dispatchEvent(new Event('submit'));">CPT-8494</button>
+                @foreach ($ordersFromDb->take(3) as $sampleOrder)
+                  <button type="button" class="btn-sample-code"
+                    onclick="document.getElementById('inputTiket').value='{{ $sampleOrder->ticket_code }}'; document.getElementById('formTracker').dispatchEvent(new Event('submit'));">{{ $sampleOrder->ticket_code }}</button>
+                @endforeach
               </div>
 
               <!-- Hasil Cek Tiket Real-time -->

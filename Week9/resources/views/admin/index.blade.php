@@ -22,6 +22,13 @@
 
   <script>
     window.LARAVEL_DB_ORDERS = <?= json_encode($clientOrders ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
+    window.LARAVEL_DB_KIOSKS = <?= json_encode($kiosks->map(fn($k) => [
+        'id' => $k->slug,
+        'nama' => $k->name,
+        'nama_lengkap' => $k->name,
+        'lokasi' => $k->location,
+        'status' => $k->is_online ? 'online' : 'offline',
+    ])->values()->all(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
   </script>
 
   <!-- Database Layer & Script Logika Admin Real-Time -->
@@ -37,7 +44,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-top: 12px;
+      padding: 20px 24px;
     }
 
     .kiosk-ssr-card {
@@ -156,30 +163,129 @@
       color: var(--text-muted);
     }
 
+    .crud-form-body {
+      padding: 20px 24px 24px;
+      background: #FFFFFF;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
     .crud-form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .crud-field.span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 992px) {
+      .crud-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .crud-field.span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .crud-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .crud-field.span-2 {
+        grid-column: span 1;
+      }
     }
 
     .crud-field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
       color: var(--text-dark);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .crud-field input,
     .crud-field select {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
+      height: 40px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
       background: #FAF8F5;
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text-dark);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .crud-field input:focus,
+    .crud-field select:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(217, 107, 79, 0.14);
+    }
+
+    .crud-form-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .crud-duplex-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FAF6F0;
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .crud-duplex-toggle:hover {
+      border-color: var(--primary);
+      background: #FFF9F5;
+    }
+
+    .crud-duplex-toggle input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-crud-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, #C2593E 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 107, 79, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-crud-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217, 107, 79, 0.35);
     }
 
     .laravel-flash-banner {
@@ -484,17 +590,20 @@
         </div>
       </div>
 
-      <form action="admin.php" method="POST">
+      <form action="admin.php" method="POST" class="crud-form-body">
         <input type="hidden" name="_action" value="<?= isset($editingOrder) && $editingOrder ? 'update_order' : 'create_order'; ?>">
         <?php if (isset($editingOrder) && $editingOrder): ?>
           <input type="hidden" name="order_id" value="<?= $editingOrder->id; ?>">
         <?php endif; ?>
 
         <div class="crud-form-grid">
-          <div class="crud-field">
-            <label for="crud_file_name">Nama Berkas Dokumen</label>
+          <div class="crud-field span-2">
+            <label for="crud_file_name">
+              <span>Nama Berkas Dokumen</span>
+              <span style="font-size: 10.5px; color: var(--primary); font-weight: 700;">Wajib Diisi</span>
+            </label>
             <input type="text" id="crud_file_name" name="file_name" required
-                   placeholder="Contoh: Skripsi_Bab_1-5.pdf"
+                   placeholder="Contoh: Skripsi_Bab_1-5_Final.pdf"
                    value="<?= isset($editingOrder) && $editingOrder ? htmlspecialchars($editingOrder->file_name) : ''; ?>">
           </div>
 
@@ -558,17 +667,17 @@
           </div>
         </div>
 
-        <div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-          <label style="font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+        <div class="crud-form-footer">
+          <label class="crud-duplex-toggle">
             <input type="checkbox" name="is_duplex" value="1" <?= (!isset($editingOrder) || !$editingOrder || $editingOrder->is_duplex) ? 'checked' : ''; ?>>
-            <span>Cetak Bolak-Balik (Duplex - Hemat Kertas Diskon 5%)</span>
+            <span>Cetak Bolak-Balik (Duplex — Hemat Kertas Diskon 5%)</span>
           </label>
 
-          <div style="display: flex; gap: 8px;">
+          <div style="display: flex; gap: 10px; align-items: center;">
             <?php if (isset($editingOrder) && $editingOrder): ?>
-              <a href="admin.php" class="btn btn-cek" style="font-size: 12px; padding: 8px 14px; text-decoration: none;">Batal Edit</a>
+              <a href="admin.php" class="btn btn-cek" style="font-size: 12.5px; padding: 10px 16px; text-decoration: none; border-radius: 10px;">Batal Edit</a>
             <?php endif; ?>
-            <button type="submit" class="btn btn-utama" style="font-size: 12.5px; padding: 8px 18px;">
+            <button type="submit" class="btn-crud-submit">
               <span><?= isset($editingOrder) && $editingOrder ? '💾 Simpan Perubahan (Eloquent Update)' : '+ Tambah Pesanan ke Database (Eloquent Create)'; ?></span>
             </button>
           </div>

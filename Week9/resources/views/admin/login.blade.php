@@ -21,6 +21,16 @@
   <!-- File CSS Utama Proyek Cepatik -->
   <link rel="stylesheet" href="assets/css/style.css">
 
+  <script>
+    window.LARAVEL_DB_KIOSKS = <?= json_encode($kiosks->map(fn($k) => [
+        'id' => $k->slug,
+        'nama' => $k->name,
+        'nama_lengkap' => $k->name,
+        'lokasi' => $k->location,
+        'status' => $k->is_online ? 'online' : 'offline',
+    ])->values()->all(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
+  </script>
+
   <!-- Database Layer -->
   <script src="db/database.js" defer></script>
 </head>

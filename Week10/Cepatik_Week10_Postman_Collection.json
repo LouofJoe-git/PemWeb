@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Cepatik Week 10 - RESTful API & Validation (Pertemuan 10)",
+    "_postman_id": "a447a016-fc40-4234-8626-4a5fde582b1d",
+    "description": "Koleksi Postman siap pakai untuk pengujian Task 02 (Validation 422) & Task 03 (RESTful API /api/orders) proyek Cepatik Cloud Printing Kiosk Week 10.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 GET /api/orders (Ambil Semua Pesanan)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders"]
+        }
+      }
+    },
+    {
+      "name": "02 POST /api/orders (Buat Pesanan Baru - 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"file_name\": \"Skripsi_Final_Mahasiswa_UMM.pdf\",\n  \"paper_type\": \"a4_80\",\n  \"ink_mode\": \"color_std\",\n  \"pages\": 24,\n  \"copies\": 1,\n  \"is_duplex\": true,\n  \"finishing\": \"lakban\",\n  \"kiosk_name\": \"Kiosk Perpustakaan Pusat UMM (Lt. 1)\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders"]
+        }
+      }
+    },
+    {
+      "name": "03 GET /api/orders/1 (Ambil Detail Pesanan berdasarkan ID)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/orders/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders", "1"]
+        }
+      }
+    },
+    {
+      "name": "04 PUT /api/orders/1 (Ubah Data Pesanan - 200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"file_name\": \"Skripsi_BAB_1-5_Final_Revisi_Terbaru.pdf\",\n  \"pages\": 50,\n  \"status\": \"Siap Diambil\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders", "1"]
+        }
+      }
+    },
+    {
+      "name": "05 DELETE /api/orders/12 (Hapus Pesanan - 200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/orders/12",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders", "12"]
+        }
+      }
+    },
+    {
+      "name": "06 POST /api/orders (Validation Error - Data Kosong -> 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"file_name\": \"\",\n  \"pages\": \"\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders"]
+        }
+      }
+    }
+  ]
+}

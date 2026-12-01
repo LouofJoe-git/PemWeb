@@ -347,9 +347,14 @@ function renderTable() {
           </div>
         </td>
 
-        <!-- 8. Aksi (Cetak Struk & Hapus) -->
+        <!-- 8. Aksi (Edit, Cetak Struk & Hapus) -->
         <td>
           <div class="admin-actions-cell">
+            ${order.db_id ? `
+            <a href="admin.php?edit_id=${order.db_id}" class="btn-action" style="text-decoration:none; font-weight:700;" title="Edit Pesanan di Database (Eloquent Order::find)">
+              <span>Edit</span>
+            </a>
+            ` : ''}
             <button type="button" class="btn-action btn-action-print" onclick="cetakStruk('${orderId}')" title="Cetak Struk Kasir / Thermal Kiosk">
               <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <polyline points="6 9 6 2 18 2 18 9"></polyline>

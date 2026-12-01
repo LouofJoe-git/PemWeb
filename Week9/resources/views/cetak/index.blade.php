@@ -21,6 +21,7 @@
 
   <script>
     window.LARAVEL_DB_ORDERS = @json($clientOrders);
+    window.LARAVEL_DB_KIOSKS = @json($daftar_kiosk);
   </script>
   <script src="db/database.js" defer></script>
   <script src="assets/js/sistem.js" defer></script>
