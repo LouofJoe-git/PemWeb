@@ -15,7 +15,7 @@ Proyek ini dikembangkan secara kolaboratif untuk tugas mata kuliah **Pemrograman
 
 ---
 
-## 📅 Roadmap Perkuliahan & Navigasi Mingguan (Week 2 – Week 9)
+## 📅 Roadmap Perkuliahan & Navigasi Mingguan (Week 2 – Week 11)
  
 | Minggu | Topik Pembelajaran | Folder Proyek | Status |
 |:---:|---|:---:|:---:|
@@ -27,6 +27,8 @@ Proyek ini dikembangkan secara kolaboratif untuk tugas mata kuliah **Pemrograman
 | **Week 7** | **Arsitektur PHP MVC (Model-View-Controller)** | [`/Week7`](./Week7/) | ✅ Selesai (100%) |
 | **Week 8** | **Ujian Tengah Semester (UTS)** | — | ✅ UTS |
 | **Week 9** | **Laravel 9 + CRUD + Database (Migration & Eloquent ORM)** | [`/Week9`](./Week9/) | ✅ Selesai (100%) |
+| **Week 10** | **Controller CRUD, Request Validation & RESTful API** | [`/Week10`](./Week10/) | ✅ Selesai (100%) |
+| **Week 11** | **JWT Authentication & Protected RESTful API** | [`/Week11`](./Week11/) | ✅ Selesai (100%) |
 
 ---
 
@@ -76,6 +78,8 @@ PemWeb-master/
 ├── Week6/                   # [WEEK 6: PHP OOP]
 ├── Week7/                   # [WEEK 7: PHP MVC LENGKAP]
 ├── Week9/                   # [WEEK 9: LARAVEL 9 + CRUD + DATABASE (ELOQUENT ORM)]
+├── Week10/                  # [WEEK 10: CONTROLLER CRUD, REQUEST VALIDATION & RESTFUL API]
+├── Week11/                  # [WEEK 11: JWT AUTHENTICATION & PROTECTED API]
 ├── index.php                # Portal Navigasi Utama Evaluasi Praktikum
 ├── start_server.bat         # Skrip 1-Klik Menjalankan Server Lokal Cepatik
 └── README.md                # Dokumentasi Utama
