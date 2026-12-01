@@ -10,9 +10,9 @@ echo.
 start http://localhost:8000
 
 if exist "C:\xampp\php\php.exe" (
-    "C:\xampp\php\php.exe" -S localhost:8000
+    "C:\xampp\php\php.exe" -S localhost:8000 router.php
 ) else (
-    php -S localhost:8000
+    php -S localhost:8000 router.php
 )
 
 pause
