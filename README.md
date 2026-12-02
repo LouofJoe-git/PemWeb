@@ -15,7 +15,7 @@ Proyek ini dikembangkan secara kolaboratif untuk tugas mata kuliah **Pemrograman
 
 ---
 
-## 📅 Roadmap Perkuliahan & Navigasi Mingguan (Week 2 – Week 11)
+## 📅 Roadmap Perkuliahan & Navigasi Mingguan (Week 2 – Week 12)
  
 | Minggu | Topik Pembelajaran | Folder Proyek | Status |
 |:---:|---|:---:|:---:|
@@ -29,6 +29,7 @@ Proyek ini dikembangkan secara kolaboratif untuk tugas mata kuliah **Pemrograman
 | **Week 9** | **Laravel 9 + CRUD + Database (Migration & Eloquent ORM)** | [`/Week9`](./Week9/) | ✅ Selesai (100%) |
 | **Week 10** | **Controller CRUD, Request Validation & RESTful API** | [`/Week10`](./Week10/) | ✅ Selesai (100%) |
 | **Week 11** | **JWT Authentication & Protected RESTful API** | [`/Week11`](./Week11/) | ✅ Selesai (100%) |
+| **Week 12** | **File Upload Gambar, Validasi & Public Storage** | [`/Week12`](./Week12/) | ✅ Selesai (100%) |
 
 ---
 
@@ -80,6 +81,7 @@ PemWeb-master/
 ├── Week9/                   # [WEEK 9: LARAVEL 9 + CRUD + DATABASE (ELOQUENT ORM)]
 ├── Week10/                  # [WEEK 10: CONTROLLER CRUD, REQUEST VALIDATION & RESTFUL API]
 ├── Week11/                  # [WEEK 11: JWT AUTHENTICATION & PROTECTED API]
+├── Week12/                  # [WEEK 12: FILE UPLOAD GAMBAR, VALIDASI & PUBLIC STORAGE]
 ├── index.php                # Portal Navigasi Utama Evaluasi Praktikum
 ├── start_server.bat         # Skrip 1-Klik Menjalankan Server Lokal Cepatik
 └── README.md                # Dokumentasi Utama
