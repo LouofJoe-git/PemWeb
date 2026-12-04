@@ -14,7 +14,10 @@ class VerifyCsrfToken extends Middleware
     protected $except = [
         'api/*',
         'cetak',
+        'cetak.php',
         'orders',
+        'admin',
+        'admin.php',
         'admin/*',
     ];
 }
