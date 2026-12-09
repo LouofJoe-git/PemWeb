@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cepatik - Portal Perkuliahan PemWeb (Week 2 - Week 12)</title>
+  <title>Cepatik - Portal Perkuliahan PemWeb (Week 2 - Week 13)</title>
   <link rel="icon" type="image/svg+xml" href="Week7/assets/images/icon.svg">
   <style>
     :root {
@@ -528,22 +528,41 @@
       </div>
 
       <!-- Week 12 -->
-      <div class="card-week" style="border-color: rgba(6, 182, 212, 0.55); box-shadow: 0 12px 28px -10px rgba(6, 182, 212, 0.25);">
+      <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week" style="background: var(--primary); color: #fff;">WEEK 12 (TERBARU)</span>
+            <span class="pill-week">WEEK 12</span>
             <span class="status-ok">● Selesai (100%)</span>
           </div>
           <h2>File Upload Gambar &amp; Public Storage</h2>
-          <p>Form multipart/form-data di halaman Cetak &amp; Admin, validasi file gambar (JPG/PNG/WEBP maks. 2048 KB), simpan ke storage publik (`storage:link`), &amp; galeri pratinjau.</p>
+          <p>Form multipart/form-data di halaman Cetak &amp; Admin, validasi file foto/dokumen (maks. 2048 KB), simpan ke storage publik (`storage:link`), &amp; pratinjau langsung.</p>
           <div class="tech-tags">
             <span class="tag">multipart/form-data</span>
-            <span class="tag">Image Validation 2MB</span>
+            <span class="tag">File Validation 2MB</span>
             <span class="tag">Public Storage</span>
             <span class="tag">Live Preview</span>
           </div>
         </div>
-        <a href="Week12/cetak.php" class="btn-launch" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);">Buka Proyek Week 12 (Upload) &rarr;</a>
+        <a href="Week12/cetak.php" class="btn-launch">Buka Proyek Week 12 (Upload) &rarr;</a>
+      </div>
+
+      <!-- Week 13 -->
+      <div class="card-week" style="border-color: rgba(6, 182, 212, 0.55); box-shadow: 0 12px 28px -10px rgba(6, 182, 212, 0.25);">
+        <div>
+          <div class="card-head">
+            <span class="pill-week" style="background: var(--primary); color: #fff;">WEEK 13 (TERBARU)</span>
+            <span class="status-ok">● Selesai (100%)</span>
+          </div>
+          <h2>CORS &amp; Full REST API Integration</h2>
+          <p>Konfigurasi CORS lintas port (`:1080` / `:3060` / `:3000` &rarr; `:8000`), konsumsi `GET /api/orders` dengan JWT Bearer Token, serta integrasi CRUD penuh (`POST`, `PUT`, `DELETE`) di Panel Admin.</p>
+          <div class="tech-tags">
+            <span class="tag">CORS Config</span>
+            <span class="tag">Fetch GET API</span>
+            <span class="tag">Full CRUD API</span>
+            <span class="tag">JWT Bearer Auth</span>
+          </div>
+        </div>
+        <a href="Week13/login.php" class="btn-launch" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);">Buka Proyek Week 13 (API CRUD) &rarr;</a>
       </div>
 
     </div>

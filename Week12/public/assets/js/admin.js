@@ -365,7 +365,7 @@ function renderTable() {
         <td>
           <div class="admin-actions-cell">
             ${order.db_id ? `
-            <a href="admin.php?edit_id=${order.db_id}" class="btn-action" style="text-decoration:none; font-weight:700;" title="Edit Pesanan di Database (Eloquent Order::find)">
+            <a href="admin.php?edit_id=${order.db_id}" class="btn-action" style="text-decoration:none; font-weight:700;" title="Ubah rincian pesanan">
               <span>Edit</span>
             </a>
             ` : ''}
@@ -417,7 +417,7 @@ function handleStatusChange(orderId, newStatus) {
 }
 
 function hapusPesanan(orderId) {
-  if (!confirm(`Yakin ingin menghapus pesanan ${orderId}? Tindakan ini akan menghapus data dari database.`)) {
+  if (!confirm(`Yakin ingin menghapus pesanan ${orderId}? Data yang dihapus tidak dapat dikembalikan.`)) {
     return;
   }
 
@@ -425,7 +425,7 @@ function hapusPesanan(orderId) {
     const deleted = window.CepatikDB.deleteOrder(orderId);
     if (deleted) {
       renderTable();
-      showToast(`Pesanan ${orderId} berhasil dihapus dari database.`, 'toast-info');
+      showToast(`Pesanan ${orderId} berhasil dihapus.`, 'toast-info');
     }
   }
 }

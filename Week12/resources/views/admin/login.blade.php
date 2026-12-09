@@ -174,6 +174,10 @@
       return window.location.pathname.indexOf('/Week12/') !== -1 ? '/Week12/api' : '/api';
     }
 
+    function getAdminPageUrl() {
+      return window.location.pathname.toLowerCase().indexOf('.php') !== -1 ? 'admin.php' : '/admin';
+    }
+
     function getKioskTitle(kioskId) {
       if (kioskId === 'all') return 'Semua Titik Kampus (Pusat)';
       if (window.CepatikDB) {
@@ -217,7 +221,7 @@
         if (!res.ok || !data.access_token) {
           if (loginErrorAlert) {
             loginErrorAlert.style.display = 'flex';
-            loginErrorText.textContent = `HTTP ${res.status}: ${data.message || 'Login gagal.'}`;
+            loginErrorText.textContent = data.message || 'Email atau kata sandi tidak sesuai.';
           }
           if (btnSubmit) {
             btnSubmit.disabled = false;
@@ -255,16 +259,16 @@
         } catch (err) {}
 
         setTimeout(function () {
-          window.location.href = 'admin.php';
+          window.location.href = getAdminPageUrl();
         }, 350);
       } catch (err) {
         if (loginErrorAlert) {
           loginErrorAlert.style.display = 'flex';
-          loginErrorText.textContent = 'Gagal terhubung ke endpoint POST /api/login.';
+          loginErrorText.textContent = 'Tidak dapat terhubung ke server. Pastikan server sedang berjalan.';
         }
         if (btnSubmit) {
           btnSubmit.disabled = false;
-          btnSubmit.innerHTML = '<span>Masuk &amp; Terbitkan Token JWT</span>';
+          btnSubmit.innerHTML = '<span>Masuk ke Panel Kontrol</span>';
         }
       }
     }
