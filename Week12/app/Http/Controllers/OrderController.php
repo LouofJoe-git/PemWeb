@@ -350,9 +350,8 @@ class OrderController extends Controller
         }
 
         $redirectTarget = $isCetakUploadForm ? $this->cetakRedirectUrl($request) : $this->adminRedirectUrl($request);
-        $extraImgInfo = $imagePath ? " & gambar tersimpan di storage ({$imagePath})" : '';
         return redirect($redirectTarget)
-            ->with('success', "Pesanan baru [{$order->ticket_code}] untuk '{$order->file_name}' berhasil disimpan ke database{$extraImgInfo}!");
+            ->with('success', "Pesanan baru [{$order->ticket_code}] untuk '{$order->file_name}' berhasil disimpan.");
     }
 
     /**
@@ -468,7 +467,7 @@ class OrderController extends Controller
         }
 
         return redirect($this->adminRedirectUrl($request))
-            ->with('success', "Data pesanan [{$order->ticket_code}] berhasil divalidasi dan diperbarui di database!");
+            ->with('success', "Perubahan pesanan [{$order->ticket_code}] berhasil disimpan.");
     }
 
     /**
@@ -503,6 +502,6 @@ class OrderController extends Controller
         }
 
         return redirect($this->adminRedirectUrl($request))
-            ->with('success', "Pesanan [{$ticketCode}] berhasil dihapus permanen dari database!");
+            ->with('success', "Pesanan [{$ticketCode}] berhasil dihapus.");
     }
 }
