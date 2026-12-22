@@ -126,7 +126,7 @@ foreach ($kiosks as $k) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Panel Admin Kiosk Cepatik - Pemantauan Antrean Cloud Printing Real-Time & Server-Side Rendering">
+  <meta name="description" content="Panel Admin Kiosk Cepatik - Pemantauan Antrean Cetak Langsung">
   <title>Panel Admin Kiosk - Cepatik Cloud Printing</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
@@ -377,8 +377,8 @@ foreach ($kiosks as $k) {
         </div>
         <div class="admin-metric-value" id="metricTotalOrders"><?= $totalOrdersCount; ?> Pesanan</div>
         <div class="admin-metric-footer">
-          <span style="color: #059669; font-weight: 700;">↑ 100% database synced</span>
-          <span>· Real-time &amp; SSR</span>
+          <span style="color: #059669; font-weight: 700;">Antrean Masuk</span>
+          <span>· Diperbarui Langsung</span>
         </div>
       </article>
 
@@ -470,7 +470,7 @@ foreach ($kiosks as $k) {
             </svg>
             Status Mesin &amp; Ketersediaan Kertas Kiosk UMM
           </h2>
-          <p>Dirender secara Server-Side Rendering (SSR) dari objek Kiosk</p>
+          <p>Pantau ketersediaan kertas A4/F4 serta status operasional mesin kiosk</p>
         </div>
         <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
           <span>Status Jaringan: <strong style="color: #059669;"><?= $onlineKiosksCount; ?> Mesin Siap Cetak</strong></span>
@@ -555,7 +555,7 @@ foreach ($kiosks as $k) {
             </svg>
             Antrean Pesanan Cloud Real-time
           </h2>
-          <p>Sinkronisasi instan terpusat dari database antrean &amp; objek Order</p>
+          <p>Kelola status cetakan dan cetak struk pengambilan pelanggan</p>
         </div>
 
         <div style="font-size: 11.5px; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">

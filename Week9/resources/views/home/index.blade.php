@@ -17,7 +17,7 @@ if (!function_exists('cepatik_format_rupiah')) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{ $site_info['deskripsi'] }}">
-  <title>{{ $site_info['nama'] }} - {{ $site_info['tagline'] }} (Laravel 9 + Database)</title>
+  <title>{{ $site_info['nama'] }} - {{ $site_info['tagline'] }}</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
   <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -51,7 +51,7 @@ if (!function_exists('cepatik_format_rupiah')) {
       </div>
       <div class="topbar-divider">•</div>
       <div class="topbar-item topbar-info">
-        <span>Jam Operasional: 07.00 - 23.00 WIB ({{ count($daftar_kiosk) }} Kiosk UMM Terkoneksi Database)</span>
+        <span>Jam Operasional: 07.00 - 23.00 WIB ({{ count($daftar_kiosk) }} Kiosk UMM Aktif)</span>
       </div>
     </div>
   </aside>
@@ -179,10 +179,10 @@ if (!function_exists('cepatik_format_rupiah')) {
                 </div>
                 <div>
                   <h3 class="action-card-title">Lacak Antrean &amp; Tiket (DB)</h3>
-                  <p class="action-card-subtitle">Terhubung langsung ke tabel <code>orders</code> via Eloquent ORM</p>
+                  <p class="action-card-subtitle">Masukkan kode tiket untuk cek status pesananmu</p>
                 </div>
               </div>
-              <span class="badge-action-pill badge-live">Database Sync</span>
+              <span class="badge-action-pill badge-live">Langsung</span>
             </div>
 
             <div class="tracker-box" id="tracker">
@@ -283,7 +283,7 @@ if (!function_exists('cepatik_format_rupiah')) {
         <div class="status-left">
           <span class="status-dot"></span>
           <span>{{ count($ordersFromDb) }} Pesanan Aktif di Tabel <code>orders</code> &amp; {{ count($kiosksFromDb) }}
-            Kiosk di Tabel <code>kiosks</code> (Laravel Eloquent ORM)</span>
+            Kiosk Kampus Aktif</span>
         </div>
         <div class="status-right">
           <div>⚡ Kecepatan: <strong>{{ (int) $site_info['kecepatan_ppm'] }} Halaman / Menit</strong></div>
@@ -468,10 +468,10 @@ if (!function_exists('cepatik_format_rupiah')) {
         <div class="lokasi-card-wrap">
           <div class="lokasi-top">
             <div>
-              <span class="section-badge">Database Eloquent: Kiosk::all()</span>
+              <span class="section-badge">Lokasi Kiosk Kampus</span>
               <h2 class="section-title">Titik Kiosk Terdekat</h2>
               <p class="section-subtitle" style="margin-bottom:0;">Data lokasi kiosk di bawah ini diambil langsung dari
-                tabel <code>kiosks</code> di database Laravel.</p>
+                kiosk aktif di lingkungan kampus.</p>
             </div>
 
             <div class="search-kiosk">
@@ -675,7 +675,7 @@ if (!function_exists('cepatik_format_rupiah')) {
             <div class="faq-answer">
               <p>Cukup 3 langkah mudah: (1) Unggah berkas dokumenmu di halaman web ini, (2) Tentukan opsi cetak lalu
                 selesaikan pembayaran via QRIS, (3) Kamu akan mendapatkan <strong>Kode Tiket Pesanan</strong> yang
-                tersimpan di database Laravel. Datang ke kiosk terdekat, masukkan kode tiket, dan dokumenmu langsung
+                tersimpan aman. Datang ke kiosk terdekat, masukkan kode tiket, dan dokumenmu langsung
                 tercetak!</p>
             </div>
           </details>
@@ -711,7 +711,7 @@ if (!function_exists('cepatik_format_rupiah')) {
                 <span>Buka Sistem Cetak</span>
               </a>
               <a href="admin.php" class="btn btn-wa">
-                <span>Buka Dashboard Admin (CRUD)</span>
+                <span>Buka Panel Admin</span>
               </a>
             </div>
           </div>
@@ -732,7 +732,7 @@ if (!function_exists('cepatik_format_rupiah')) {
     <div class="container footer-content">
       <div class="footer-brand">
         <img src="assets/images/logo.svg" alt="{{ $site_info['nama'] }} Logo">
-        <span>{{ $site_info['nama'] }} Cloud Printing (Laravel 9 + Eloquent DB)</span>
+        <span>{{ $site_info['nama'] }} — Layanan Cetak Mandiri Kampus</span>
         <span style="font-size: 11px; color: var(--text-muted); margin-left: 8px;">© {{ (int) $site_info['tahun'] }}
           {{ $site_info['perusahaan'] }}</span>
       </div>

@@ -51,7 +51,7 @@ if (!function_exists('cepatik_format_rupiah')) {
       </div>
       <div class="topbar-divider">•</div>
       <div class="topbar-item topbar-info">
-        <span>Jam Operasional: 07.00 - 23.00 WIB ({{ count($daftar_kiosk) }} Kiosk UMM Terkoneksi Database)</span>
+        <span>Jam Operasional: 07.00 - 23.00 WIB ({{ count($daftar_kiosk) }} Kiosk UMM Aktif)</span>
       </div>
     </div>
   </aside>
@@ -179,10 +179,10 @@ if (!function_exists('cepatik_format_rupiah')) {
                 </div>
                 <div>
                   <h3 class="action-card-title">Lacak Antrean &amp; Tiket (DB)</h3>
-                  <p class="action-card-subtitle">Terhubung langsung ke tabel <code>orders</code> via Eloquent ORM</p>
+                  <p class="action-card-subtitle">Masukkan kode tiket untuk cek status pesananmu</p>
                 </div>
               </div>
-              <span class="badge-action-pill badge-live">Database Sync</span>
+              <span class="badge-action-pill badge-live">Langsung</span>
             </div>
 
             <div class="tracker-box" id="tracker">
@@ -468,10 +468,10 @@ if (!function_exists('cepatik_format_rupiah')) {
         <div class="lokasi-card-wrap">
           <div class="lokasi-top">
             <div>
-              <span class="section-badge">Database Eloquent: Kiosk::all()</span>
+              <span class="section-badge">Lokasi Kiosk Kampus</span>
               <h2 class="section-title">Titik Kiosk Terdekat</h2>
               <p class="section-subtitle" style="margin-bottom:0;">Data lokasi kiosk di bawah ini diambil langsung dari
-                tabel <code>kiosks</code> di database.</p>
+                kiosk aktif di lingkungan kampus.</p>
             </div>
 
             <div class="search-kiosk">
@@ -675,7 +675,7 @@ if (!function_exists('cepatik_format_rupiah')) {
             <div class="faq-answer">
               <p>Cukup 3 langkah mudah: (1) Unggah berkas dokumenmu di halaman web ini, (2) Tentukan opsi cetak lalu
                 selesaikan pembayaran via QRIS, (3) Kamu akan mendapatkan <strong>Kode Tiket Pesanan</strong> yang
-                tersimpan di database. Datang ke kiosk terdekat, masukkan kode tiket, dan dokumenmu langsung
+                tersimpan aman. Datang ke kiosk terdekat, masukkan kode tiket, dan dokumenmu langsung
                 tercetak!</p>
             </div>
           </details>

@@ -251,8 +251,8 @@ $reqAdminView = Request::create('/admin', 'GET');
 $resAdminView = $kernel->handle($reqAdminView);
 assertTest(
     'Frontend UI',
-    'GET /admin merender Dashboard Admin Week 11 + JWT Playground HTTP 200',
-    $resAdminView->getStatusCode() === 200 && stripos($resAdminView->getContent(), 'JWT Authentication') !== false,
+    'GET /admin merender Dashboard Admin HTTP 200',
+    $resAdminView->getStatusCode() === 200 && stripos($resAdminView->getContent(), 'Panel Admin Kiosk') !== false,
     'HTTP ' . $resAdminView->getStatusCode()
 );
 

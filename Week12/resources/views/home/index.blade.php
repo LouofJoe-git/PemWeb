@@ -51,7 +51,7 @@ if (!function_exists('cepatik_format_rupiah')) {
       </div>
       <div class="topbar-divider">•</div>
       <div class="topbar-item topbar-info">
-        <span>Jam Operasional: 07.00 - 23.00 WIB ({{ count($daftar_kiosk) }} Kiosk UMM Terkoneksi Database)</span>
+        <span>Jam Operasional: 07.00 - 23.00 WIB ({{ count($daftar_kiosk) }} Kiosk UMM Aktif)</span>
       </div>
     </div>
   </aside>

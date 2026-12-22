@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /cetak
+Disallow: /admin
+Disallow: /admin.php
+Disallow: /login
+Disallow: /login.php
+Disallow: /api/
+
+Sitemap: https://cepatik.id/sitemap.xml

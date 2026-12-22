@@ -11,8 +11,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Panel Admin Kiosk Cepatik - Laravel 9 + Eloquent ORM CRUD & Database">
-  <title>Panel Admin Kiosk (Laravel 9 + CRUD + Database) - Cepatik</title>
+  <meta name="description" content="Panel Admin Kiosk & Dashboard Operasional Cepatik Cloud Printing.">
+  <title>Panel Admin Kiosk - Cepatik Cloud Printing</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
   <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -348,7 +348,7 @@
         </a>
         <span class="admin-badge-panel">
           <span class="status-dot"></span>
-          Admin Dashboard (Laravel 9 + CRUD + DB)
+          Panel Admin Kiosk
         </span>
       </div>
 
@@ -397,7 +397,6 @@
     <?php if (session('success')): ?>
       <div class="laravel-flash-banner" role="alert">
         <span>✓ <?= htmlspecialchars(session('success')); ?></span>
-        <span style="font-size: 11px; font-family: var(--font-mono);">Eloquent ORM · SQLite/MySQL Database</span>
       </div>
     <?php endif; ?>
 
@@ -419,8 +418,8 @@
         </div>
         <div class="admin-metric-value" id="metricTotalOrders"><?= $totalOrdersCount; ?> Pesanan</div>
         <div class="admin-metric-footer">
-          <span style="color: #059669; font-weight: 700;">Order::count()</span>
-          <span>· Database SQL</span>
+          <span style="color: #059669; font-weight: 700;">Antrean Masuk</span>
+          <span>· Diperbarui Langsung</span>
         </div>
       </article>
 
@@ -473,7 +472,7 @@
           <?= $onlineKiosksCount; ?> / <?= count($kiosks); ?> Kiosk
         </div>
         <div class="admin-metric-footer">
-          <span style="color: #059669; font-weight: 700;">Kiosk::all()</span>
+          <span style="color: #059669; font-weight: 700;">Kiosk Kampus UMM</span>
           <span>· Siap Mencetak</span>
         </div>
       </article>
@@ -491,12 +490,9 @@
               <line x1="6" y1="6" x2="6.01" y2="6"></line>
               <line x1="6" y1="18" x2="6.01" y2="18"></line>
             </svg>
-            Status Mesin &amp; Ketersediaan Kertas Kiosk (Database Tabel <code>kiosks</code>)
+            Status Mesin &amp; Ketersediaan Kertas Kiosk
           </h2>
-          <p>Data unit kiosk diambil dari database melalui Eloquent Model <code>App\Models\Kiosk</code> (Modul Anggota B — Damar)</p>
-        </div>
-        <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
-          <span>Eloquent: <strong>Kiosk::all()</strong></span>
+          <p>Pantau ketersediaan baki kertas A4/F4 serta ubah status operasional mesin kiosk secara langsung</p>
         </div>
       </div>
 
@@ -558,7 +554,7 @@
                 <input type="hidden" name="a4_percentage" value="<?= $isOnline ? $a4Pct : 90; ?>">
                 <input type="hidden" name="f4_percentage" value="<?= $isOnline ? $f4Pct : 80; ?>">
                 <input type="hidden" name="is_online" value="<?= $isOnline ? '0' : '1'; ?>">
-                <button type="submit" style="background:none; border:none; cursor:pointer; font-size:11px; font-weight:800; color: <?= $isOnline ? '#059669' : '#DC2626'; ?>;" title="Klik untuk Toggle Status Online/Offline di Database">
+                <button type="submit" style="background:none; border:none; cursor:pointer; font-size:11px; font-weight:800; color: <?= $isOnline ? '#059669' : '#DC2626'; ?>;" title="Ubah status operasional kiosk">
                   <?= $isOnline ? '✓ Standby (Klik Toggle)' : '✕ Maintenance (Klik Aktifkan)'; ?>
                 </button>
               </form>
@@ -577,16 +573,13 @@
               <path d="M12 20h9"></path>
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
             </svg>
-            <?= isset($editingOrder) && $editingOrder ? 'Form Edit / Update Data Pesanan [' . htmlspecialchars($editingOrder->ticket_code) . '] (Eloquent Update)' : 'Form Tambah Data Pesanan Baru ke Database (Eloquent Create)'; ?>
+            <?= isset($editingOrder) && $editingOrder ? 'Edit Detail Pesanan [' . htmlspecialchars($editingOrder->ticket_code) . ']' : 'Tambah Pesanan Baru'; ?>
           </h2>
           <p>
             <?= isset($editingOrder) && $editingOrder
-                ? 'Menggunakan <code>Order::find(' . $editingOrder->id . ')->update([...])</code> untuk memperbarui baris di tabel <code>orders</code>'
-                : 'Menggunakan <code>Order::create([...])</code> dengan <code>$fillable</code> untuk menyimpan baris baru ke tabel <code>orders</code>'; ?>
+                ? 'Perbarui rincian cetakan, lokasi kiosk, atau status antrean pesanan ini'
+                : 'Masukkan rincian dokumen dan pengaturan cetak untuk membuat tiket antrean baru'; ?>
           </p>
-        </div>
-        <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
-          <span>Eloquent: <strong><?= isset($editingOrder) && $editingOrder ? 'Order::find($id)->update()' : 'Order::create()'; ?></strong></span>
         </div>
       </div>
 
@@ -678,7 +671,7 @@
               <a href="admin.php" class="btn btn-cek" style="font-size: 12.5px; padding: 10px 16px; text-decoration: none; border-radius: 10px;">Batal Edit</a>
             <?php endif; ?>
             <button type="submit" class="btn-crud-submit">
-              <span><?= isset($editingOrder) && $editingOrder ? '💾 Simpan Perubahan (Eloquent Update)' : '+ Tambah Pesanan ke Database (Eloquent Create)'; ?></span>
+              <span><?= isset($editingOrder) && $editingOrder ? 'Simpan Perubahan' : '+ Tambah Pesanan'; ?></span>
             </button>
           </div>
         </div>
@@ -698,13 +691,9 @@
               <line x1="3" y1="12" x2="3.01" y2="12"></line>
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
-            Tabel Antrean Pesanan (Database Tabel <code>orders</code> &amp; Real-Time Sync)
+            Tabel Antrean Pesanan Kiosk
           </h2>
-          <p>Daftar antrean pesanan dari database menggunakan <code>App\Models\Order</code> &amp; tersinkronisasi dengan CepatikDB</p>
-        </div>
-
-        <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
-          <span>Eloquent: <strong>Order::all()</strong></span>
+          <p>Kelola status cetakan, perbarui pesanan, dan cetak struk pengambilan pelanggan</p>
         </div>
       </div>
 
@@ -795,14 +784,14 @@
                 </td>
                 <td style="text-align: center;">
                   <div style="display:flex; gap:4px; justify-content:center; align-items:center;">
-                    <a href="admin.php?edit_id=<?= $order->id; ?>" class="btn-action" style="text-decoration:none; font-size:11px; padding:4px 8px;" title="Edit Data via Eloquent Order::find()">Edit</a>
+                    <a href="admin.php?edit_id=<?= $order->id; ?>" class="btn-action" style="text-decoration:none; font-size:11px; padding:4px 8px;" title="Ubah rincian pesanan">Edit</a>
                     <button type="button" class="btn-action btn-action-print" onclick="printThermalReceipt('<?= addslashes($order->getId()); ?>', '<?= addslashes($order->getFileName()); ?>', '<?= addslashes($order->getPrintSpecs()); ?>', '<?= addslashes($order->getFormattedTotal()); ?>', '<?= addslashes($order->getTimestamp()); ?>')">
                       <span>Struk</span>
                     </button>
-                    <form action="admin.php" method="POST" style="display:inline;" onsubmit="return confirm('Hapus pesanan <?= addslashes($order->getId()); ?> dari database?');">
+                    <form action="admin.php" method="POST" style="display:inline;" onsubmit="return confirm('Hapus pesanan <?= addslashes($order->getId()); ?>?');">
                       <input type="hidden" name="_action" value="delete_order">
                       <input type="hidden" name="order_id" value="<?= $order->id; ?>">
-                      <button type="submit" class="btn-action btn-action-delete" title="Hapus dari Database (Eloquent delete)">✕</button>
+                      <button type="submit" class="btn-action btn-action-delete" title="Hapus pesanan">✕</button>
                     </form>
                   </div>
                 </td>

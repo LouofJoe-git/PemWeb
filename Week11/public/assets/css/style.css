@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --primary: #E06950;
   --primary-hover: #C75239;
   --primary-soft: #FCEEE7;
@@ -169,24 +169,32 @@ body {
   box-shadow: var(--shadow-md);
 }
 
+.logo {
+  flex-shrink: 0;
+}
+
 .logo img {
-  height: 38px;
+  height: 36px;
+  width: auto;
   display: block;
 }
 
 .menu {
   display: flex;
   list-style: none;
-  gap: 12px;
+  gap: 4px;
   align-items: center;
+  flex-wrap: nowrap;
 }
 
 .menu li a {
+  display: inline-block;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--text-muted);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 8px 16px;
+  padding: 8px 12px;
   border-radius: var(--radius-pill);
   transition: all 0.2s ease;
 }
@@ -205,13 +213,15 @@ body {
 .tombol-grup {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
@@ -3941,4 +3951,239 @@ input:checked+.slider:before {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+/* ==========================================================================
+   PERBAIKAN RESPONSIF TABLET & HANDPHONE (SEMUA HALAMAN CEPATIK)
+   ========================================================================== */
+.footer-brand img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.hero-glow,
+.login-hero-glow {
+  max-width: 100vw;
+}
+
+.testimoni-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 8px 14px 8px 18px;
+    gap: 10px;
+  }
+
+  .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .admin-container {
+    padding: 16px 14px 32px;
+  }
+
+  .admin-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .admin-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kiosk-filter-select-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .kiosk-filter-select {
+    flex: 1;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .admin-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .admin-toolbar {
+    padding: 14px 16px;
+  }
+
+  .kiosk-grid-cards {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .topbar {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .topbar-container {
+    gap: 4px 10px;
+    text-align: center;
+  }
+
+  .topbar-divider {
+    display: none;
+  }
+
+  .header-area {
+    top: 8px;
+    padding: 0 12px;
+  }
+
+  .navbar {
+    padding: 8px 12px;
+    border-radius: 18px;
+    gap: 8px;
+  }
+
+  .logo img {
+    height: 28px;
+    width: auto;
+  }
+
+  .navbar .btn-cek {
+    display: none;
+  }
+
+  .navbar .btn-cetak {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .hero-section {
+    padding: 36px 0 40px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .hero-action-card {
+    padding: 18px 16px;
+  }
+
+  .action-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tracker-input-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tracker-input-group input,
+  .tracker-input-group button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dropzone-badges {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .testimoni-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 28px 20px;
+  }
+
+  .cta-badge-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+  }
+
+  /* Halaman Cetak di Handphone */
+  .app-navbar {
+    padding: 10px 14px;
+  }
+
+  .app-navbar-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .app-wrapper {
+    padding: 16px 12px 32px;
+  }
+
+  .wizard-progress {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .step-panel,
+  .app-sidebar-panel {
+    padding: 18px 16px;
+  }
+
+  .wizard-footer-nav {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .wizard-footer-nav button,
+  .wizard-footer-nav a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Halaman Login di Handphone */
+  .login-header-nav {
+    padding: 12px 14px;
+  }
+
+  .login-card {
+    padding: 24px 18px;
+  }
+
+  .login-demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-options-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
 }

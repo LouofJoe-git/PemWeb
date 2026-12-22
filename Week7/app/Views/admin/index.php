@@ -13,8 +13,8 @@ require_once __DIR__ . '/../../../classes/Kiosk.php';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Panel Admin Kiosk Cepatik - PHP OOP & Server-Side Rendering Dashboard">
-  <title>Panel Admin Kiosk (PHP OOP &amp; SSR) - Cepatik</title>
+  <meta name="description" content="Panel Admin Kiosk Cepatik - Pemantauan Antrean Cetak Langsung">
+  <title>Panel Admin Kiosk - Cepatik Cloud Printing</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
   <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -200,7 +200,7 @@ require_once __DIR__ . '/../../../classes/Kiosk.php';
         </a>
         <span class="admin-badge-panel">
           <span class="status-dot"></span>
-          Admin Dashboard (MVC)
+          Panel Admin Kiosk
         </span>
       </div>
 
@@ -421,7 +421,7 @@ require_once __DIR__ . '/../../../classes/Kiosk.php';
               <line x1="3" y1="12" x2="3.01" y2="12"></line>
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
-            Tabel Antrean Pesanan (MVC &amp; Real-Time Sync)
+            Tabel Antrean Pesanan Kiosk
           </h2>
           <p>Daftar antrean pesanan yang dikelola melalui OrderModel &amp; tersinkronisasi dengan CepatikDB</p>
         </div>

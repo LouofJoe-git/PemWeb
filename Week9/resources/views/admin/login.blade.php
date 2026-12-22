@@ -10,8 +10,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portal Masuk Admin & Operator Kiosk Mandiri Cepatik Cloud Printing (Laravel 9).">
-  <title>Login Operator &amp; Admin (Laravel 9) - Cepatik Cloud Printing</title>
+  <meta name="description" content="Portal Masuk Admin & Operator Kiosk Mandiri Cepatik Cloud Printing.">
+  <title>Login Operator &amp; Admin - Cepatik Cloud Printing</title>
 
   <!-- Favicon Ikon Tab Browser -->
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
@@ -61,10 +61,10 @@
       <div class="login-card-head">
         <div class="login-badge-pill">
           <span class="status-dot"></span>
-          <span>Sistem Keamanan Kiosk (Laravel 9)</span>
+          <span>Sistem Keamanan Kiosk</span>
         </div>
         <h1>Portal Operator &amp; Admin</h1>
-        <p>Pilih titik lokasi penugasan kiosk (dimuat dari tabel <code>kiosks</code> via Eloquent ORM)</p>
+        <p>Pilih titik lokasi penugasan kiosk lalu masuk dengan akun operator</p>
       </div>
 
       <!-- Alert Pesan Kesalahan -->
@@ -84,7 +84,7 @@
         <div class="form-field">
           <label for="selectKioskLocation" class="form-label">
             <span>Lokasi Penugasan / Peran Kiosk</span>
-            <span style="font-size: 11px; color: var(--primary); font-weight: 600;">Eloquent: Kiosk::all()</span>
+            <span style="font-size: 11px; color: var(--primary); font-weight: 600;">Wajib Dipilih</span>
           </label>
           <div class="form-input-wrap">
             <svg class="icon form-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -186,7 +186,7 @@
 
   <!-- Footer -->
   <footer class="login-footer-text">
-    © 2026 PT Cepatik Teknologi Nusantara · Modul Anggota B (Damar Ghulamul Abror) · Laravel 9 + Eloquent ORM
+    © 2026 PT Cepatik Teknologi Nusantara · Sistem Kiosk Cetak Mandiri 24/7
   </footer>
 
   <!-- Logika Autentikasi Klien -->

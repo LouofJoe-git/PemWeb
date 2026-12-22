@@ -351,7 +351,7 @@ function renderTable() {
         <td>
           <div class="admin-actions-cell">
             ${order.db_id ? `
-            <a href="admin.php?edit_id=${order.db_id}" class="btn-action" style="text-decoration:none; font-weight:700;" title="Edit Pesanan di Database (Eloquent Order::find)">
+            <a href="admin.php?edit_id=${order.db_id}" class="btn-action" style="text-decoration:none; font-weight:700;" title="Ubah rincian pesanan">
               <span>Edit</span>
             </a>
             ` : ''}

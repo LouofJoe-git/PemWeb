@@ -15,7 +15,7 @@ Proyek ini dikembangkan secara kolaboratif untuk tugas mata kuliah **Pemrograman
 
 ---
 
-## 📅 Roadmap Perkuliahan & Navigasi Mingguan (Week 2 – Week 12)
+## 📅 Roadmap Perkuliahan & Navigasi Mingguan (Week 2 – Week 14)
  
 | Minggu | Topik Pembelajaran | Folder Proyek | Status |
 |:---:|---|:---:|:---:|
@@ -30,6 +30,8 @@ Proyek ini dikembangkan secara kolaboratif untuk tugas mata kuliah **Pemrograman
 | **Week 10** | **Controller CRUD, Request Validation & RESTful API** | [`/Week10`](./Week10/) | ✅ Selesai (100%) |
 | **Week 11** | **JWT Authentication & Protected RESTful API** | [`/Week11`](./Week11/) | ✅ Selesai (100%) |
 | **Week 12** | **File Upload Gambar, Validasi & Public Storage** | [`/Week12`](./Week12/) | ✅ Selesai (100%) |
+| **Week 13** | **CORS & Full RESTful API Integration (Frontend ↔ Backend)** | [`/Week13`](./Week13/) | ✅ Selesai (100%) |
+| **Week 14** | **Optimasi SEO, Semantic HTML, Aset Gambar & Performa Halaman** | [`/Week14`](./Week14/) | ✅ Selesai (100%) |
 
 ---
 
@@ -82,7 +84,10 @@ PemWeb-master/
 ├── Week10/                  # [WEEK 10: CONTROLLER CRUD, REQUEST VALIDATION & RESTFUL API]
 ├── Week11/                  # [WEEK 11: JWT AUTHENTICATION & PROTECTED API]
 ├── Week12/                  # [WEEK 12: FILE UPLOAD GAMBAR, VALIDASI & PUBLIC STORAGE]
-├── index.php                # Portal Navigasi Utama Evaluasi Praktikum
+├── Week13/                  # [WEEK 13: CORS & FULL RESTFUL API INTEGRATION]
+├── Week14/                  # [WEEK 14: OPTIMASI SEO, SEMANTIC HTML & PERFORMA]
+├── index.php                # Portal Navigasi Utama
+├── router.php               # Router Server Lokal Universal (API & Storage Week 9–14)
 ├── start_server.bat         # Skrip 1-Klik Menjalankan Server Lokal Cepatik
 └── README.md                # Dokumentasi Utama
 ```
@@ -96,13 +101,20 @@ Cukup **klik dua kali file `start_server.bat`**, peramban akan otomatis terbuka 
 
 Atau jalankan melalui terminal:
 ```bash
-php -S localhost:8000
+php -S localhost:8000 router.php
 ```
 
-### 2. Menjalankan Unit Testing Otomatis
-Untuk memvalidasi integritas logika, objek OOP, dan arsitektur MVC (60 test):
+Untuk pengujian lintas port **Week 13 (CORS `:1080` → `:8000`)**, klik dua kali `Week13/start_week13.bat` (pastikan MySQL XAMPP sudah aktif), lalu buka `http://127.0.0.1:1080/login`.
+
+### 2. Menjalankan Pengujian Otomatis
 ```bash
 php Week7/test_suite.php
+php Week9/test_week9.php
+php Week10/test_week10.php
+php Week11/test_week11.php
+php Week12/test_week12.php
+php Week13/test_week13.php
+php Week14/test_week14.php
 ```
 
 ---

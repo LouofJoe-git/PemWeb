@@ -11,8 +11,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portal Masuk Admin & Operator Kiosk Mandiri Cepatik Cloud Printing (Week 11 — JWT Authentication).">
-  <title>Login Operator &amp; Admin (Week 11 · JWT Auth) - Cepatik Cloud Printing</title>
+  <meta name="description" content="Portal Masuk Admin & Operator Kiosk Mandiri Cepatik Cloud Printing.">
+  <title>Login Operator &amp; Admin - Cepatik Cloud Printing</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
   <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -56,10 +56,10 @@
       <div class="login-card-head">
         <div class="login-badge-pill">
           <span class="status-dot"></span>
-          <span>JWT Authentication (Week 11 · POST /api/login)</span>
+          <span>Sistem Keamanan Kiosk</span>
         </div>
         <h1>Portal Operator &amp; Admin</h1>
-        <p>Autentikasi ke tabel <code>users</code> untuk mendapatkan <strong>JWT Bearer Token</strong></p>
+        <p>Masuk dengan akun operator atau Super Admin untuk mengelola antrean cetak kiosk</p>
       </div>
 
       <!-- Alert Pesan Kesalahan -->
@@ -78,7 +78,7 @@
         <div class="form-field">
           <label for="selectKioskLocation" class="form-label">
             <span>Lokasi Penugasan / Peran Kiosk</span>
-            <span style="font-size: 11px; color: var(--primary); font-weight: 600;">Eloquent: Kiosk::all()</span>
+            <span style="font-size: 11px; color: var(--primary); font-weight: 600;">Wajib Dipilih</span>
           </label>
           <div class="form-input-wrap">
             <svg class="icon form-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -98,8 +98,7 @@
 
         <div class="form-field">
           <label for="inputEmail" class="form-label">
-            <span>Email Akun (Tabel <code>users</code>)</span>
-            <span style="font-size: 11px; color: var(--text-muted);">admin@cepatik.id / user@example.com</span>
+            <span>Email Operator / Admin</span>
           </label>
           <div class="form-input-wrap">
             <svg class="icon form-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -133,13 +132,13 @@
         <div class="login-options-row">
           <label class="remember-checkbox">
             <input type="checkbox" id="checkRemember" checked>
-            <span>Simpan JWT Token di peramban ini</span>
+            <span>Ingat sesi saya di peramban ini</span>
           </label>
-          <span style="color: var(--text-muted); font-size: 11px;">HS256 Signed JWT</span>
+          <span style="color: var(--text-muted); font-size: 11px;">Koneksi Terenkripsi</span>
         </div>
 
         <button type="submit" class="btn-login-submit" id="btnLoginSubmit">
-          <span>Masuk &amp; Terbitkan Token JWT</span>
+          <span>Masuk ke Panel Kontrol</span>
           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
@@ -148,25 +147,17 @@
 
       </form>
 
-      <!-- 1-Click Demo Shortcut Login (Menggunakan Akun Real di Database Tabel `users`) -->
+      <!-- Pintasan Login Cepat -->
       <div class="login-demo-box">
-        <div class="login-demo-title">Pintasan Login JWT 1-Klik (Verifikasi Database)</div>
+        <div class="login-demo-title">Pintasan Masuk Cepat Operator</div>
         <div class="login-demo-grid">
           <button type="button" class="btn-demo-quick" onclick="quickLogin('all', 'admin@cepatik.id', 'cepatik2026')">
             <span>👑 Super Admin</span>
-            <small>admin@cepatik.id</small>
+            <small>Akses Seluruh Titik Kiosk</small>
           </button>
           <button type="button" class="btn-demo-quick" onclick="quickLogin('umm_perpus', 'operator@cepatik.id', 'cepatik2026')">
-            <span>📍 Operator Perpus</span>
-            <small>operator@cepatik.id</small>
-          </button>
-          <button type="button" class="btn-demo-quick" onclick="quickLogin('all', 'user@example.com', 'password')">
-            <span>🧪 Akun Slide Demo</span>
-            <small>user@example.com</small>
-          </button>
-          <button type="button" class="btn-demo-quick" onclick="quickLogin('all', 'admin@cepatik.id', 'salah123')">
-            <span>❌ Uji Password Salah</span>
-            <small>Memicu HTTP 401</small>
+            <span>📍 Operator Perpus UMM</span>
+            <small>Perpustakaan Pusat Lt. 1</small>
           </button>
         </div>
       </div>
@@ -175,7 +166,7 @@
   </main>
 
   <footer class="login-footer-text">
-    © 2026 PT Cepatik Teknologi Nusantara · Week 11 · JWT Authentication &amp; Protected RESTful API
+    © 2026 PT Cepatik Teknologi Nusantara · Sistem Kiosk Cetak Mandiri 24/7
   </footer>
 
   <script>
@@ -208,7 +199,7 @@
       if (loginErrorAlert) loginErrorAlert.style.display = 'none';
       if (btnSubmit) {
         btnSubmit.disabled = true;
-        btnSubmit.innerHTML = '<span>⏳ Memverifikasi User &amp; Membuat Token JWT...</span>';
+        btnSubmit.innerHTML = '<span>⏳ Memverifikasi Akun...</span>';
       }
 
       try {
@@ -226,11 +217,11 @@
         if (!res.ok || !data.access_token) {
           if (loginErrorAlert) {
             loginErrorAlert.style.display = 'flex';
-            loginErrorText.textContent = `HTTP ${res.status}: ${data.message || 'Login gagal.'}`;
+            loginErrorText.textContent = data.message || 'Email atau kata sandi tidak sesuai.';
           }
           if (btnSubmit) {
             btnSubmit.disabled = false;
-            btnSubmit.innerHTML = '<span>Masuk &amp; Terbitkan Token JWT</span>';
+            btnSubmit.innerHTML = '<span>Masuk ke Panel Kontrol</span>';
           }
           return;
         }
@@ -269,11 +260,11 @@
       } catch (err) {
         if (loginErrorAlert) {
           loginErrorAlert.style.display = 'flex';
-          loginErrorText.textContent = 'Gagal terhubung ke endpoint POST /api/login.';
+          loginErrorText.textContent = 'Tidak dapat terhubung ke server. Pastikan server sedang berjalan.';
         }
         if (btnSubmit) {
           btnSubmit.disabled = false;
-          btnSubmit.innerHTML = '<span>Masuk &amp; Terbitkan Token JWT</span>';
+          btnSubmit.innerHTML = '<span>Masuk ke Panel Kontrol</span>';
         }
       }
     }

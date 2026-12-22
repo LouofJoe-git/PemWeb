@@ -4,16 +4,17 @@
  * - `/Week10/api/...` -> RESTful API Week 10 (Unprotected CRUD + Validation)
  * - `/Week11/api/...` -> RESTful API Week 11 (JWT Authentication)
  * - `/Week12/api/...` -> RESTful API Week 12 (JWT + Upload Gambar Storage)
- * - `/Week13/api/...` & `/api/...` -> RESTful API Week 13 (CORS + JWT + Full Frontend CRUD Integration)
- * - `/Week12|Week13/storage/...` & `/storage/...` -> melayani file upload dari `storage/app/public/`
- * - `/Week9|Week10|Week11|Week12|Week13/(assets|db|favicon.ico)` -> langsung dari folder Laravel `public/`
+ * - `/Week13/api/...` -> RESTful API Week 13 (CORS + JWT + Full Frontend CRUD Integration)
+ * - `/Week14/api/...` & `/api/...` -> RESTful API Week 14 (SEO, Performance & API Integration)
+ * - `/Week12|Week13|Week14/storage/...` & `/storage/...` -> melayani file upload dari `storage/app/public/`
+ * - `/Week9|Week10|Week11|Week12|Week13|Week14/(assets|db|favicon.ico|robots.txt|sitemap.xml)` -> langsung dari folder Laravel `public/`
  */
 
 $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
 
-// 1. Routing file upload Storage publik Week 12 & Week 13 (`/Week13/storage/...`, `/Week12/storage/...`, atau `/storage/...`)
-if (preg_match('#^/(?:(Week12|Week13)/)?storage/(.+)$#i', $uri, $matches)) {
-    $weekStorage = !empty($matches[1]) ? $matches[1] : 'Week13';
+// 1. Routing file upload Storage publik Week 12, 13, & 14
+if (preg_match('#^/(?:(Week12|Week13|Week14)/)?storage/(.+)$#i', $uri, $matches)) {
+    $weekStorage = !empty($matches[1]) ? $matches[1] : 'Week14';
     $relStoragePath = str_replace('/', DIRECTORY_SEPARATOR, $matches[2]);
     $storageFile = __DIR__ . DIRECTORY_SEPARATOR . $weekStorage . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . $relStoragePath;
 
@@ -79,8 +80,8 @@ if (preg_match('#^/Week12/api(/.*)?$#i', $uri, $matches)) {
     return true;
 }
 
-// 4b. Routing RESTful API Week 13 (`/Week13/api/...` atau default `/api/...`)
-if (preg_match('#^/(?:Week13/)?api(/.*)?$#i', $uri, $matches)) {
+// 4b. Routing RESTful API eksplisit untuk Week 13 (`/Week13/api/...`)
+if (preg_match('#^/Week13/api(/.*)?$#i', $uri, $matches)) {
     $apiSubPath = $matches[1] ?? '';
     $query = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
     $_SERVER['REQUEST_URI'] = '/api' . $apiSubPath . $query;
@@ -92,8 +93,21 @@ if (preg_match('#^/(?:Week13/)?api(/.*)?$#i', $uri, $matches)) {
     return true;
 }
 
-// 5. Routing aset statis Week 9, 10, 11, 12, & 13 -> langsung dari folder Laravel `public/`
-if (preg_match('#^/(Week9|Week10|Week11|Week12|Week13)/(assets/.*|db/.*|favicon\.ico)$#i', $uri, $matches)) {
+// 4c. Routing RESTful API Week 14 (`/Week14/api/...` atau default `/api/...`)
+if (preg_match('#^/(?:Week14/)?api(/.*)?$#i', $uri, $matches)) {
+    $apiSubPath = $matches[1] ?? '';
+    $query = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
+    $_SERVER['REQUEST_URI'] = '/api' . $apiSubPath . $query;
+    $_SERVER['SCRIPT_NAME'] = '/index.php';
+    $_SERVER['PHP_SELF'] = '/index.php';
+    $_SERVER['HTTP_ACCEPT'] = 'application/json';
+
+    require __DIR__ . '/Week14/public/index.php';
+    return true;
+}
+
+// 5. Routing aset statis Week 9–14 -> langsung dari folder Laravel `public/`
+if (preg_match('#^/(Week9|Week10|Week11|Week12|Week13|Week14)/(assets/.*|db/.*|favicon\.ico|robots\.txt|sitemap\.xml)$#i', $uri, $matches)) {
     $weekFolder = $matches[1];
     $relPath = $matches[2];
     $publicFile = __DIR__ . DIRECTORY_SEPARATOR . $weekFolder . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relPath);
@@ -110,6 +124,8 @@ if (preg_match('#^/(Week9|Week10|Week11|Week12|Week13)/(assets/.*|db/.*|favicon\
             'webp' => 'image/webp',
             'ico'  => 'image/x-icon',
             'json' => 'application/json; charset=UTF-8',
+            'txt'  => 'text/plain; charset=UTF-8',
+            'xml'  => 'application/xml; charset=UTF-8',
         ];
         if (isset($mimeTypes[$ext])) {
             header('Content-Type: ' . $mimeTypes[$ext]);

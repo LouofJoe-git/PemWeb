@@ -126,8 +126,8 @@ foreach ($kiosks as $k) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Panel Admin Kiosk Cepatik - PHP OOP & Server-Side Rendering Dashboard">
-  <title>Panel Admin Kiosk (PHP OOP &amp; SSR) - Cepatik</title>
+  <meta name="description" content="Panel Admin Kiosk Cepatik - Pemantauan Antrean Cetak Langsung">
+  <title>Panel Admin Kiosk - Cepatik Cloud Printing</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
   <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -313,7 +313,7 @@ foreach ($kiosks as $k) {
         </a>
         <span class="admin-badge-panel">
           <span class="status-dot"></span>
-          PHP OOP &amp; SSR Dashboard
+          Panel Admin Kiosk
         </span>
       </div>
 
@@ -364,7 +364,7 @@ foreach ($kiosks as $k) {
 
       <article class="admin-metric-card">
         <div class="admin-metric-top">
-          <span class="admin-metric-title">Total Pesanan (OOP)</span>
+          <span class="admin-metric-title">Total Pesanan</span>
           <div class="admin-metric-icon-wrap coral">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -395,7 +395,7 @@ foreach ($kiosks as $k) {
         <div class="admin-metric-value" id="metricTotalRevenue">Rp <?= number_format($totalRevenue, 0, ',', '.'); ?></div>
         <div class="admin-metric-footer">
           <span style="color: #059669; font-weight: 700;">✓ $order->calculateTotal()</span>
-          <span>· Server-side &amp; Sync</span>
+          <span>· Diperbarui Langsung</span>
         </div>
       </article>
 
@@ -451,7 +451,7 @@ foreach ($kiosks as $k) {
             </svg>
             Status Mesin &amp; Ketersediaan Kertas Kiosk
           </h2>
-          <p>Dirender secara Server-Side Rendering (SSR) dari array objek 'classes/Kiosk.php'</p>
+          <p>Pantau ketersediaan kertas A4/F4 serta status operasional mesin kiosk</p>
         </div>
         <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
           <span>Perulangan: <strong>foreach ($kiosks as $kiosk)</strong></span>
@@ -534,7 +534,7 @@ foreach ($kiosks as $k) {
               <line x1="3" y1="12" x2="3.01" y2="12"></line>
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
-            Tabel Antrean Pesanan (Server-Side Rendered &amp; Live Sync)
+            Tabel Antrean Pesanan Kiosk
           </h2>
           <p>Dirender dari instance objek 'Order' &amp; tersinkronisasi real-time dengan CepatikDB</p>
         </div>

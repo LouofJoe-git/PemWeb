@@ -65,7 +65,7 @@ foreach ($requiredMethods as $method) {
 // Test Web Views (Frontend Blade Integration)
 $reqWebAdmin = Request::create('/admin', 'GET');
 $resWebAdmin = $kernel->handle($reqWebAdmin);
-assertTest('Task 01: Web READ', 'GET /admin (OrderController@index) merender Blade View', $resWebAdmin->getStatusCode() === 200 && stripos($resWebAdmin->getContent(), 'OrderController@store') !== false, 'HTTP ' . $resWebAdmin->getStatusCode());
+assertTest('Task 01: Web READ', 'GET /admin (OrderController@index) merender Blade View', $resWebAdmin->getStatusCode() === 200 && stripos($resWebAdmin->getContent(), 'Tambah Pesanan') !== false, 'HTTP ' . $resWebAdmin->getStatusCode());
 
 $reqWebCreate = Request::create('/orders/create', 'GET');
 $resWebCreate = $kernel->handle($reqWebCreate);
@@ -73,7 +73,7 @@ assertTest('Task 01: Web FORM', 'GET /orders/create (OrderController@create) HTT
 
 $reqWebEdit = Request::create('/orders/1/edit', 'GET');
 $resWebEdit = $kernel->handle($reqWebEdit);
-assertTest('Task 01: Web EDIT', 'GET /orders/1/edit (OrderController@edit) memuat data #1', $resWebEdit->getStatusCode() === 200 && stripos($resWebEdit->getContent(), 'OrderController@update') !== false, 'HTTP ' . $resWebEdit->getStatusCode());
+assertTest('Task 01: Web EDIT', 'GET /orders/1/edit (OrderController@edit) memuat data #1', $resWebEdit->getStatusCode() === 200 && stripos($resWebEdit->getContent(), 'Edit Detail Pesanan') !== false, 'HTTP ' . $resWebEdit->getStatusCode());
 
 // ============================================================================
 // TASK 03 & DEMO 01: GET /api/orders (READ ALL)

@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cepatik - Portal Perkuliahan PemWeb (Week 2 - Week 13)</title>
+  <title>Cepatik — Layanan Cetak Mandiri Kampus</title>
   <link rel="icon" type="image/svg+xml" href="Week7/assets/images/icon.svg">
   <style>
     :root {
@@ -307,283 +307,282 @@
     <header>
       <div class="badge-hub">
         <span class="dot"></span>
-        <span>Portal Evaluasi Praktikum Pemrograman Web</span>
+        <span>Layanan Cetak Mandiri Kampus</span>
       </div>
-      <h1>Cepatik — <span>Cloud Printing Kiosk</span></h1>
-      <p class="subtitle">Platform cetak mandiri terdistribusi untuk ekosistem kampus. Dirancang secara berurutan mulai dari fondasi web statis hingga arsitektur modern PHP MVC.</p>
+      <h1>Cepatik — <span>Cetak Mandiri Tanpa Antre</span></h1>
+      <p class="subtitle">Perjalanan pengembangan layanan cetak mandiri untuk mahasiswa — mulai dari tampilan awal hingga pengelolaan antrean lengkap yang siap digunakan.</p>
     </header>
 
     <!-- Info Kelompok -->
     <div class="team-card">
       <div class="team-info">
-        <h3>Identitas Tim Pengembang</h3>
+        <h3>Tim Pembuat</h3>
         <div class="members-list">
           <div class="member-item">
             <div class="avatar">A</div>
             <div>
               <strong>Zahra Zusseta</strong>
-              <span>GitHub: @LouOfJoe-Git (Anggota A)</span>
+              <span>@LouOfJoe-Git · Tampilan &amp; Alur Pelanggan</span>
             </div>
           </div>
           <div class="member-item">
             <div class="avatar">B</div>
             <div>
               <strong>Damar Abror</strong>
-              <span>GitHub: @DamarAbror-Git (Anggota B)</span>
+              <span>@DamarAbror-Git · Panel Operator &amp; Sistem Antrean</span>
             </div>
           </div>
         </div>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a href="Week7/test_suite.php" target="_blank" class="btn-doc" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
-          ✓ 60 Tests Week 7
+        <a href="Week14/index.php" class="btn-doc" style="background: rgba(6, 182, 212, 0.18); border-color: rgba(6, 182, 212, 0.45); color: #38bdf8;">
+          Buka Beranda Terbaru &rarr;
         </a>
-        <a href="Week9/test_week9.php" target="_blank" class="btn-doc" style="background: rgba(6, 182, 212, 0.15); border-color: rgba(6, 182, 212, 0.4); color: #38bdf8;">
-          ✓ 20 Tests Week 9
+        <a href="Week14/cetak.php" class="btn-doc" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
+          Mulai Cetak Berkas &rarr;
         </a>
-        <a href="Week10/test_week10.php" target="_blank" class="btn-doc" style="background: rgba(139, 92, 246, 0.18); border-color: rgba(139, 92, 246, 0.45); color: #c4b5fd;">
-          ✓ 22 Tests Week 10
-        </a>
-        <a href="Week11/test_week11.php" target="_blank" class="btn-doc" style="background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;">
-          ✓ 20 Tests Week 11 (JWT)
-        </a>
-        <a href="Week12/test_week12.php" target="_blank" class="btn-doc" style="background: rgba(236, 72, 153, 0.18); border-color: rgba(236, 72, 153, 0.45); color: #f9a8d4;">
-          ✓ 10 Tests Week 12 (Upload)
+        <a href="Week14/login.php" class="btn-doc" style="background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;">
+          Masuk Operator &rarr;
         </a>
       </div>
     </div>
 
-    <!-- Grid Weeks 2 - 7 -->
+    <!-- Daftar Tahapan Pengembangan -->
     <div class="grid-weeks">
 
-      <!-- Week 2 -->
+      <!-- Tahap 1 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 02</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 01</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>HTML5 &amp; CSS3 Styling</h2>
-          <p>Fondasi semantik landing page, form wizard cetak, tabel monitoring admin, tata letak Grid &amp; Flexbox responsif, serta skema tema Glassmorphism.</p>
+          <h2>Tampilan Awal &amp; Tata Letak</h2>
+          <p>Perancangan halaman beranda, formulir pemesanan cetak, serta tampilan antrean yang rapi dan nyaman dibuka di layar laptop maupun ponsel.</p>
           <div class="tech-tags">
-            <span class="tag">Semantic HTML5</span>
-            <span class="tag">CSS Grid</span>
-            <span class="tag">Flexbox</span>
-            <span class="tag">Responsive</span>
+            <span class="tag">Halaman Beranda</span>
+            <span class="tag">Formulir Cetak</span>
+            <span class="tag">Ramah Ponsel</span>
           </div>
         </div>
-        <a href="Week2/index.html" class="btn-launch">Buka Proyek Week 2 &rarr;</a>
+        <a href="Week2/index.html" class="btn-launch">Buka Tahap 01 &rarr;</a>
       </div>
 
-      <!-- Week 3 -->
+      <!-- Tahap 2 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 03</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 02</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>JavaScript, DOM &amp; Events</h2>
-          <p>Kalkulator estimasi biaya real-time, drag-and-drop berkas dokumen, validasi ukuran &amp; format file, serta alur navigasi multi-step wizard 5 langkah.</p>
+          <h2>Hitung Biaya &amp; Alur 5 Langkah</h2>
+          <p>Kalkulator perkiraan biaya cetak otomatis, pilih berkas dengan tarik-lepas, pemeriksaan ukuran berkas, dan panduan pemesanan 5 langkah.</p>
           <div class="tech-tags">
-            <span class="tag">Vanilla JS</span>
-            <span class="tag">DOM Traversal</span>
-            <span class="tag">Drag &amp; Drop</span>
-            <span class="tag">Event Listeners</span>
+            <span class="tag">Hitung Harga Instan</span>
+            <span class="tag">Tarik-Lepas Berkas</span>
+            <span class="tag">Alur 5 Langkah</span>
           </div>
         </div>
-        <a href="Week3/index.html" class="btn-launch">Buka Proyek Week 3 &rarr;</a>
+        <a href="Week3/index.html" class="btn-launch">Buka Tahap 02 &rarr;</a>
       </div>
 
-      <!-- Week 4 -->
+      <!-- Tahap 3 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 04</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 03</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>API, JSON &amp; Storage Layer</h2>
-          <p>Dataset master JSON antrean &amp; kiosk, modul CepatikDB berbasis localStorage, event bus multi-tab, timer QRIS, dan kebijakan privasi Zero-Retention.</p>
+          <h2>Pelacakan Antrean &amp; Pembayaran QRIS</h2>
+          <p>Pesanan tersimpan otomatis, fitur lacak status pakai kode tiket, hitung mundur pembayaran QRIS, dan penghapusan berkas setelah selesai.</p>
           <div class="tech-tags">
-            <span class="tag">JSON Dataset</span>
-            <span class="tag">Web Storage API</span>
-            <span class="tag">Event Bus Pub/Sub</span>
-            <span class="tag">Zero-Retention</span>
+            <span class="tag">Lacak Kode Tiket</span>
+            <span class="tag">Pembayaran QRIS</span>
+            <span class="tag">Privasi Berkas</span>
           </div>
         </div>
-        <a href="Week4/index.html" class="btn-launch">Buka Proyek Week 4 &rarr;</a>
+        <a href="Week4/index.html" class="btn-launch">Buka Tahap 03 &rarr;</a>
       </div>
 
-      <!-- Week 5 -->
+      <!-- Tahap 4 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 05</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 04</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>PHP Prosedural &amp; Bisnis</h2>
-          <p>Master array multidimensi konfigurasi tarif di sisi server, fungsi matematika hitung_estimasi_cetak(), diskon duplex 5%, dan Server-Side Rendering.</p>
+          <h2>Pengaturan Tarif &amp; Diskon Otomatis</h2>
+          <p>Daftar pilihan kertas, mode warna, opsi penjilidan, serta potongan harga cetak bolak-balik 5% yang dihitung otomatis.</p>
           <div class="tech-tags">
-            <span class="tag">PHP Procedural</span>
-            <span class="tag">Multidim Arrays</span>
-            <span class="tag">Math Functions</span>
-            <span class="tag">SSR</span>
+            <span class="tag">Daftar Tarif</span>
+            <span class="tag">Diskon Bolak-Balik</span>
+            <span class="tag">Pilihan Jilid</span>
           </div>
         </div>
-        <a href="Week5/index.php" class="btn-launch">Buka Proyek Week 5 &rarr;</a>
+        <a href="Week5/index.php" class="btn-launch">Buka Tahap 04 &rarr;</a>
       </div>
 
-      <!-- Week 6 -->
+      <!-- Tahap 5 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 06</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 05</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>PHP OOP &amp; Enkapsulasi</h2>
-          <p>Pemodelan Class Kiosk &amp; Class Order, enkapsulasi properti privat, type-hinted constructor, method bisnis calculateTotal(), dan instansiasi objek.</p>
+          <h2>Pemantauan Mesin Kiosk &amp; Rincian Order</h2>
+          <p>Menampilkan status ketersediaan kertas A4 dan F4 pada tiap titik mesin kiosk di kampus beserta rincian pesanan pelanggan.</p>
           <div class="tech-tags">
-            <span class="tag">PHP OOP</span>
-            <span class="tag">Encapsulation</span>
-            <span class="tag">Constructor &amp; Getters</span>
-            <span class="tag">Business Methods</span>
+            <span class="tag">Status Mesin Kiosk</span>
+            <span class="tag">Stok Kertas A4/F4</span>
+            <span class="tag">Rincian Pesanan</span>
           </div>
         </div>
-        <a href="Week6/index.php" class="btn-launch">Buka Proyek Week 6 &rarr;</a>
+        <a href="Week6/index.php" class="btn-launch">Buka Tahap 05 &rarr;</a>
       </div>
 
-      <!-- Week 7 -->
+      <!-- Tahap 6 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 07</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 06</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>Arsitektur PHP MVC</h2>
-          <p>Arsitektur lengkap Model-View-Controller: Front Controller router (?page=...), BaseController, Models (Tarif, Kiosk, Order), dan View Templates modular.</p>
+          <h2>Alur Terpadu &amp; Cetak Struk Pengambilan</h2>
+          <p>Halaman beranda, pemesanan cetak, masuk operator, dan panel antrean yang saling terhubung rapi dilengkapi fitur cetak struk.</p>
           <div class="tech-tags">
-            <span class="tag">Front Controller</span>
-            <span class="tag">MVC Architecture</span>
-            <span class="tag">View Templating</span>
-            <span class="tag">60 Unit Tests</span>
+            <span class="tag">Alur Terpadu</span>
+            <span class="tag">Panel Operator</span>
+            <span class="tag">Cetak Struk</span>
           </div>
         </div>
-        <a href="Week7/index.php" class="btn-launch">Buka Proyek Week 7 (MVC) &rarr;</a>
+        <a href="Week7/index.php" class="btn-launch">Buka Tahap 06 &rarr;</a>
       </div>
 
-      <!-- Week 9 -->
+      <!-- Tahap 7 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 09</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 07</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>Laravel 9 + CRUD + Database</h2>
-          <p>Migrasi penuh ke framework Laravel 9: Database Migrations (tabel orders &amp; kiosks), Eloquent ORM ($fillable, ::all, ::find, ::create, update, delete), Blade View, &amp; Route.</p>
+          <h2>Penyimpanan Pesanan Permanen</h2>
+          <p>Seluruh pesanan cetak dan status mesin kiosk tersimpan permanen sehingga data tetap aman walau halaman ditutup atau dimuat ulang.</p>
           <div class="tech-tags">
-            <span class="tag">Laravel 9 Framework</span>
-            <span class="tag">Database Migration</span>
-            <span class="tag">Eloquent ORM</span>
-            <span class="tag">Full CRUD SQL</span>
+            <span class="tag">Simpan Permanen</span>
+            <span class="tag">Kelola Antrean</span>
+            <span class="tag">Status Kiosk</span>
           </div>
         </div>
-        <a href="Week9/index.php" class="btn-launch">Buka Proyek Week 9 (Laravel) &rarr;</a>
+        <a href="Week9/index.php" class="btn-launch">Buka Tahap 07 &rarr;</a>
       </div>
 
-      <!-- Week 10 -->
+      <!-- Tahap 8 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 10</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 08</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>Controller CRUD, Validation &amp; RESTful API</h2>
-          <p>Resource OrderController (index, create, store, show, edit, update, destroy), Validasi Request ($request-&gt;validate HTTP 422), dan RESTful API (/api/orders).</p>
+          <h2>Pemeriksaan Isian &amp; Pengelolaan Cepat</h2>
+          <p>Pengecekan isian pesanan secara otomatis agar tidak ada data kosong atau keliru, lengkap dengan pesan peringatan yang mudah dipahami.</p>
           <div class="tech-tags">
-            <span class="tag">OrderController</span>
-            <span class="tag">Request Validation 422</span>
-            <span class="tag">RESTful API JSON</span>
-            <span class="tag">API Playground</span>
+            <span class="tag">Cek Isian Otomatis</span>
+            <span class="tag">Tambah &amp; Ubah Cepat</span>
+            <span class="tag">Peringatan Jelas</span>
           </div>
         </div>
-        <a href="Week10/index.php" class="btn-launch">Buka Proyek Week 10 (REST API) &rarr;</a>
+        <a href="Week10/index.php" class="btn-launch">Buka Tahap 08 &rarr;</a>
       </div>
 
-      <!-- Week 11 -->
+      <!-- Tahap 9 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 11</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 09</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>JWT Authentication &amp; Protected API</h2>
-          <p>Autentikasi JSON Web Token (POST /api/login HS256), proteksi seluruh endpoint RESTful API dengan JwtMiddleware (401 Unauthorized), &amp; JWT Testing Playground.</p>
+          <h2>Keamanan Akses Operator</h2>
+          <p>Perlindungan panel pengelolaan menggunakan halaman masuk khusus operator dan admin agar data pesanan pelanggan terjaga keamanannya.</p>
           <div class="tech-tags">
-            <span class="tag">JWT Login (HS256)</span>
-            <span class="tag">Bearer Token</span>
-            <span class="tag">JwtMiddleware 401</span>
-            <span class="tag">Protected API</span>
+            <span class="tag">Masuk Operator</span>
+            <span class="tag">Sesi Terlindungi</span>
+            <span class="tag">Akses Terbatas</span>
           </div>
         </div>
-        <a href="Week11/index.php" class="btn-launch">Buka Proyek Week 11 (JWT Auth) &rarr;</a>
+        <a href="Week11/index.php" class="btn-launch">Buka Tahap 09 &rarr;</a>
       </div>
 
-      <!-- Week 12 -->
+      <!-- Tahap 10 -->
       <div class="card-week">
         <div>
           <div class="card-head">
-            <span class="pill-week">WEEK 12</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week">TAHAP 10</span>
+            <span class="status-ok">● Selesai</span>
           </div>
-          <h2>File Upload Gambar &amp; Public Storage</h2>
-          <p>Form multipart/form-data di halaman Cetak &amp; Admin, validasi file foto/dokumen (maks. 2048 KB), simpan ke storage publik (`storage:link`), &amp; pratinjau langsung.</p>
+          <h2>Unggah Foto &amp; Dokumen Cetak</h2>
+          <p>Mendukung unggah berkas dokumen maupun foto hingga 2 MB langsung di alur pemesanan cetak dengan pratinjau instan sebelum dicetak.</p>
           <div class="tech-tags">
-            <span class="tag">multipart/form-data</span>
-            <span class="tag">File Validation 2MB</span>
-            <span class="tag">Public Storage</span>
-            <span class="tag">Live Preview</span>
+            <span class="tag">Foto &amp; Dokumen</span>
+            <span class="tag">Pratinjau Langsung</span>
+            <span class="tag">Maksimal 2 MB</span>
           </div>
         </div>
-        <a href="Week12/cetak.php" class="btn-launch">Buka Proyek Week 12 (Upload) &rarr;</a>
+        <a href="Week12/cetak.php" class="btn-launch">Buka Tahap 10 &rarr;</a>
       </div>
 
-      <!-- Week 13 -->
+      <!-- Tahap 11 -->
+      <div class="card-week">
+        <div>
+          <div class="card-head">
+            <span class="pill-week">TAHAP 11</span>
+            <span class="status-ok">● Selesai</span>
+          </div>
+          <h2>Panel Admin Terhubung Langsung</h2>
+          <p>Kelola seluruh pesanan cetak secara langsung tanpa perlu memuat ulang halaman: tambah pesanan loket, ubah status, edit rincian, hingga hapus pesanan.</p>
+          <div class="tech-tags">
+            <span class="tag">Tambah &amp; Edit Instan</span>
+            <span class="tag">Ubah Status Langsung</span>
+            <span class="tag">Pantau Kiosk</span>
+          </div>
+        </div>
+        <a href="Week13/login.php" class="btn-launch">Buka Tahap 11 &rarr;</a>
+      </div>
+
+      <!-- Versi Terbaru -->
       <div class="card-week" style="border-color: rgba(6, 182, 212, 0.55); box-shadow: 0 12px 28px -10px rgba(6, 182, 212, 0.25);">
         <div>
           <div class="card-head">
-            <span class="pill-week" style="background: var(--primary); color: #fff;">WEEK 13 (TERBARU)</span>
-            <span class="status-ok">● Selesai (100%)</span>
+            <span class="pill-week" style="background: var(--primary); color: #fff;">VERSI TERBARU</span>
+            <span class="status-ok">● Siap Pakai</span>
           </div>
-          <h2>CORS &amp; Full REST API Integration</h2>
-          <p>Konfigurasi CORS lintas port (`:1080` / `:3060` / `:3000` &rarr; `:8000`), konsumsi `GET /api/orders` dengan JWT Bearer Token, serta integrasi CRUD penuh (`POST`, `PUT`, `DELETE`) di Panel Admin.</p>
+          <h2>Halaman Cepat, Rapi &amp; Mudah Ditemukan</h2>
+          <p>Penyempurnaan struktur halaman, keterangan gambar lengkap, peta halaman untuk mesin pencari, serta pemuatan halaman yang lebih ringan dan cepat.</p>
           <div class="tech-tags">
-            <span class="tag">CORS Config</span>
-            <span class="tag">Fetch GET API</span>
-            <span class="tag">Full CRUD API</span>
-            <span class="tag">JWT Bearer Auth</span>
+            <span class="tag">Cepat Dimuat</span>
+            <span class="tag">Struktur Rapi</span>
+            <span class="tag">Ramah Pencarian</span>
           </div>
         </div>
-        <a href="Week13/login.php" class="btn-launch" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);">Buka Proyek Week 13 (API CRUD) &rarr;</a>
+        <a href="Week14/index.php" class="btn-launch" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);">Buka Versi Terbaru &rarr;</a>
       </div>
 
     </div>
 
-    <!-- Dokumentasi Laporan -->
+    <!-- Pintasan Halaman Utama -->
     <div class="card-doc">
-      <h3>Dokumentasi Resmi Laporan Mingguan</h3>
-      <p>Akses rincian laporan progres, bukti kode, dan rekaman kontribusi Anggota A dan B untuk setiap minggu:</p>
+      <h3>Akses Cepat Cepatik (Versi Terbaru)</h3>
+      <p>Langsung masuk ke halaman yang kamu butuhkan:</p>
       <div class="doc-links">
-        <a href="docs/weekly-progress/week-02.md" target="_blank" class="btn-doc">Laporan Week 02</a>
-        <a href="docs/weekly-progress/week-03.md" target="_blank" class="btn-doc">Laporan Week 03</a>
-        <a href="docs/weekly-progress/week-04.md" target="_blank" class="btn-doc">Laporan Week 04</a>
-        <a href="docs/weekly-progress/week-05.md" target="_blank" class="btn-doc">Laporan Week 05</a>
-        <a href="docs/weekly-progress/week-06.md" target="_blank" class="btn-doc">Laporan Week 06</a>
-        <a href="docs/weekly-progress/week-07.md" target="_blank" class="btn-doc">Laporan Week 07</a>
+        <a href="Week14/index.php" class="btn-doc">Beranda Utama</a>
+        <a href="Week14/cetak.php" class="btn-doc">Cetak Dokumen &amp; Foto</a>
+        <a href="Week14/login.php" class="btn-doc">Masuk Operator</a>
+        <a href="Week14/admin.php" class="btn-doc">Panel Antrean Kiosk</a>
       </div>
     </div>
 
     <!-- Footer -->
     <footer>
-      &copy; 2026 Cepatik Cloud Printing Kiosk &middot; Zahra Zusseta &amp; Damar Abror &middot; Praktikum Pemrograman Web
+      &copy; 2026 Cepatik — Layanan Cetak Mandiri Kampus &middot; Zahra Zusseta &amp; Damar Abror
     </footer>
 
   </div>

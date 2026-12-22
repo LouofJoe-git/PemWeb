@@ -16,8 +16,8 @@ $hasValidationErrors = isset($errors) && $errors->any();
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Panel Admin Kiosk Cepatik - Week 10: Controller CRUD, Request Validation & RESTful API">
-  <title>Panel Admin Kiosk (Week 10: Controller CRUD, Validation &amp; RESTful API) - Cepatik</title>
+  <meta name="description" content="Panel Admin Kiosk & Dashboard Operasional Cepatik Cloud Printing.">
+  <title>Panel Admin Kiosk - Cepatik Cloud Printing</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
   <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -467,7 +467,7 @@ $hasValidationErrors = isset($errors) && $errors->any();
         </a>
         <span class="admin-badge-panel">
           <span class="status-dot"></span>
-          Week 10 · Controller CRUD + Validation + RESTful API
+          Panel Admin Kiosk
         </span>
       </div>
 
@@ -514,17 +514,15 @@ $hasValidationErrors = isset($errors) && $errors->any();
     <?php if (session('success')): ?>
       <div class="laravel-flash-banner" role="alert">
         <span>✓ <?= htmlspecialchars(session('success')); ?></span>
-        <span style="font-size: 11px; font-family: var(--font-mono);">OrderController · Validated 200/201</span>
       </div>
     <?php endif; ?>
 
     <?php if (session('error') || $hasValidationErrors): ?>
       <div class="laravel-error-banner" role="alert">
         <div>
-          <strong>✕ Validasi Request Gagal (HTTP 422 Unprocessable Entity):</strong>
+          <strong>✕ Periksa Isian Anda:</strong>
           <span style="margin-left: 6px;"><?= htmlspecialchars(session('error') ?: $errors->first()); ?></span>
         </div>
-        <span style="font-size: 11px; font-family: var(--font-mono);">Task 02 · $request-&gt;validate()</span>
       </div>
     <?php endif; ?>
 
@@ -546,8 +544,8 @@ $hasValidationErrors = isset($errors) && $errors->any();
         </div>
         <div class="admin-metric-value" id="metricTotalOrders"><?= $totalOrdersCount; ?> Pesanan</div>
         <div class="admin-metric-footer">
-          <span style="color: #059669; font-weight: 700;">OrderController@index</span>
-          <span>· Database SQL</span>
+          <span style="color: #059669; font-weight: 700;">Antrean Masuk</span>
+          <span>· Diperbarui Langsung</span>
         </div>
       </article>
 
@@ -600,7 +598,7 @@ $hasValidationErrors = isset($errors) && $errors->any();
           <?= $onlineKiosksCount; ?> / <?= count($kiosks); ?> Kiosk
         </div>
         <div class="admin-metric-footer">
-          <span style="color: #059669; font-weight: 700;">KioskController@index</span>
+          <span style="color: #059669; font-weight: 700;">Kiosk Kampus UMM</span>
           <span>· Siap Mencetak</span>
         </div>
       </article>
@@ -618,12 +616,9 @@ $hasValidationErrors = isset($errors) && $errors->any();
               <line x1="6" y1="6" x2="6.01" y2="6"></line>
               <line x1="6" y1="18" x2="6.01" y2="18"></line>
             </svg>
-            Status Mesin &amp; Ketersediaan Kertas Kiosk (Database Tabel <code>kiosks</code>)
+            Status Mesin &amp; Ketersediaan Kertas Kiosk
           </h2>
-          <p>Dikelola melalui <code>KioskController</code> &amp; Eloquent Model <code>App\Models\Kiosk</code></p>
-        </div>
-        <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
-          <span>Controller: <strong>KioskController@update</strong></span>
+          <p>Pantau ketersediaan baki kertas A4/F4 serta ubah status operasional mesin kiosk secara langsung</p>
         </div>
       </div>
 
@@ -685,7 +680,7 @@ $hasValidationErrors = isset($errors) && $errors->any();
                 <input type="hidden" name="a4_percentage" value="<?= $isOnline ? $a4Pct : 90; ?>">
                 <input type="hidden" name="f4_percentage" value="<?= $isOnline ? $f4Pct : 80; ?>">
                 <input type="hidden" name="is_online" value="<?= $isOnline ? '0' : '1'; ?>">
-                <button type="submit" style="background:none; border:none; cursor:pointer; font-size:11px; font-weight:800; color: <?= $isOnline ? '#059669' : '#DC2626'; ?>;" title="Klik untuk Toggle Status Online/Offline di Database">
+                <button type="submit" style="background:none; border:none; cursor:pointer; font-size:11px; font-weight:800; color: <?= $isOnline ? '#059669' : '#DC2626'; ?>;" title="Ubah status operasional kiosk">
                   <?= $isOnline ? '✓ Standby (Klik Toggle)' : '✕ Maintenance (Klik Aktifkan)'; ?>
                 </button>
               </form>
@@ -704,21 +699,13 @@ $hasValidationErrors = isset($errors) && $errors->any();
               <path d="M12 20h9"></path>
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
             </svg>
-            <?= isset($editingOrder) && $editingOrder ? 'Form Edit / Update Data Pesanan [' . htmlspecialchars($editingOrder->ticket_code) . '] (OrderController@update)' : 'Form Tambah Data Pesanan Baru ke Database (OrderController@store)'; ?>
+            <?= isset($editingOrder) && $editingOrder ? 'Edit Detail Pesanan [' . htmlspecialchars($editingOrder->ticket_code) . ']' : 'Tambah Pesanan Baru'; ?>
           </h2>
           <p>
             <?= isset($editingOrder) && $editingOrder
-                ? 'Task 01 &amp; 02: Memvalidasi input dengan <code>$request-&gt;validate()</code> lalu memperbarui data melalui <code>OrderController@update</code>'
-                : 'Task 01 &amp; 02: Memvalidasi input (<code>required|max:100</code>) lalu menyimpan data melalui <code>OrderController@store</code>'; ?>
+                ? 'Perbarui rincian cetakan, lokasi kiosk, atau status antrean pesanan ini'
+                : 'Masukkan rincian dokumen dan pengaturan cetak untuk membuat tiket antrean baru'; ?>
           </p>
-        </div>
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-cek" style="font-size: 11px; padding: 5px 10px;" onclick="fillValidationTest('empty')" title="Uji Validasi Input Kosong (Task 02)">
-            ⚠️ Uji Input Kosong
-          </button>
-          <button type="button" class="btn btn-cek" style="font-size: 11px; padding: 5px 10px;" onclick="fillValidationTest('long')" title="Uji Validasi Input > 100 Karakter (Task 02)">
-            ⚠️ Uji &gt;100 Karakter
-          </button>
         </div>
       </div>
 
@@ -732,7 +719,7 @@ $hasValidationErrors = isset($errors) && $errors->any();
           <div class="crud-field span-2">
             <label for="crud_file_name">
               <span>Nama Berkas Dokumen</span>
-              <span style="font-size: 10.5px; color: var(--primary); font-weight: 700;">required | max:100</span>
+              <span style="font-size: 10.5px; color: var(--primary); font-weight: 700;">Wajib diisi</span>
             </label>
             <?php
               $valFileName = old('file_name', isset($editingOrder) && $editingOrder ? $editingOrder->file_name : '');
@@ -770,7 +757,7 @@ $hasValidationErrors = isset($errors) && $errors->any();
           <div class="crud-field">
             <label for="crud_pages">
               <span>Jumlah Halaman</span>
-              <span style="font-size: 10.5px; color: var(--text-muted);">min:1</span>
+              <span style="font-size: 10.5px; color: var(--text-muted);">Min. 1</span>
             </label>
             <?php
               $valPages = old('pages', isset($editingOrder) && $editingOrder ? (int) $editingOrder->pages : 15);
@@ -829,95 +816,14 @@ $hasValidationErrors = isset($errors) && $errors->any();
               <a href="admin.php" class="btn btn-cek" style="font-size: 12.5px; padding: 10px 16px; text-decoration: none; border-radius: 10px;">Batal Edit</a>
             <?php endif; ?>
             <button type="submit" class="btn-crud-submit">
-              <span><?= isset($editingOrder) && $editingOrder ? '💾 Simpan Perubahan (OrderController@update)' : '+ Tambah Pesanan ke Database (OrderController@store)'; ?></span>
+              <span><?= isset($editingOrder) && $editingOrder ? 'Simpan Perubahan' : '+ Tambah Pesanan'; ?></span>
             </button>
           </div>
         </div>
       </form>
     </section>
 
-    <!-- TASK 03 & DEMO 01-06: INTERACTIVE RESTFUL API TESTING PLAYGROUND -->
-    <section class="admin-card" style="margin-bottom: 24px;">
-      <div class="admin-card-head">
-        <div class="admin-card-head-title">
-          <h2>
-            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-            Demo &amp; RESTful API Testing Playground (<code>Route::apiResource('orders', OrderController::class)</code>)
-          </h2>
-          <p>Uji langsung ke-6 skenario RESTful API Pertemuan 10 (Task 03) atau melalui Postman/Insomnia di endpoint <code>/api/orders</code></p>
-        </div>
-        <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
-          <span>routes/api.php · <strong>JSON Response</strong></span>
-        </div>
-      </div>
-
-      <div class="api-playground-body">
-        <div class="api-demo-grid">
-          <button type="button" class="btn-api-demo" onclick="runRestApiDemo('01_get_all')">
-            <span class="api-method-badge method-get">01 GET</span>
-            <div>
-              <div style="font-size: 12px; font-weight: 800; color: var(--text-dark);">/api/orders</div>
-              <div style="font-size: 10.5px; color: var(--text-muted);">Ambil semua data pesanan</div>
-            </div>
-          </button>
-
-          <button type="button" class="btn-api-demo" onclick="runRestApiDemo('02_post_valid')">
-            <span class="api-method-badge method-post">02 POST</span>
-            <div>
-              <div style="font-size: 12px; font-weight: 800; color: var(--text-dark);">/api/orders</div>
-              <div style="font-size: 10.5px; color: var(--text-muted);">Buat pesanan baru (201)</div>
-            </div>
-          </button>
-
-          <button type="button" class="btn-api-demo" onclick="runRestApiDemo('03_get_one')">
-            <span class="api-method-badge method-get">03 GET</span>
-            <div>
-              <div style="font-size: 12px; font-weight: 800; color: var(--text-dark);">/api/orders/1</div>
-              <div style="font-size: 10.5px; color: var(--text-muted);">Ambil detail pesanan #1</div>
-            </div>
-          </button>
-
-          <button type="button" class="btn-api-demo" onclick="runRestApiDemo('04_put_update')">
-            <span class="api-method-badge method-put">04 PUT</span>
-            <div>
-              <div style="font-size: 12px; font-weight: 800; color: var(--text-dark);">/api/orders/1</div>
-              <div style="font-size: 10.5px; color: var(--text-muted);">Ubah data pesanan #1 (200)</div>
-            </div>
-          </button>
-
-          <button type="button" class="btn-api-demo" onclick="runRestApiDemo('05_delete')">
-            <span class="api-method-badge method-delete">05 DEL</span>
-            <div>
-              <div style="font-size: 12px; font-weight: 800; color: var(--text-dark);">/api/orders/{last}</div>
-              <div style="font-size: 10.5px; color: var(--text-muted);">Hapus pesanan terakhir</div>
-            </div>
-          </button>
-
-          <button type="button" class="btn-api-demo" onclick="runRestApiDemo('06_validation_422')">
-            <span class="api-method-badge method-422">06 422</span>
-            <div>
-              <div style="font-size: 12px; font-weight: 800; color: var(--text-dark);">Validation (POST)</div>
-              <div style="font-size: 10.5px; color: var(--text-muted);">Data kosong &rarr; Error 422</div>
-            </div>
-          </button>
-        </div>
-
-        <div class="api-console-box">
-          <div class="api-console-header">
-            <span id="apiConsoleTitle">Klik salah satu tombol 01–06 di atas untuk menjalankan pengujian RESTful API...</span>
-            <span id="apiConsoleStatus" class="api-status-pill status-200">READY</span>
-          </div>
-          <pre id="apiConsoleOutput" style="margin: 0; white-space: pre-wrap; max-height: 240px; overflow-y: auto;">{
-  "info": "Endpoint RESTful API siap diuji. Pilih skenario 01 s.d. 06 di atas."
-}</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- TABEL ANTREAN PESANAN REAL-TIME & ELOQUENT ORM -->
+    <!-- TABEL ANTREAN PESANAN -->
     <section class="admin-card">
       <div class="admin-card-head">
         <div class="admin-card-head-title">
@@ -930,13 +836,9 @@ $hasValidationErrors = isset($errors) && $errors->any();
               <line x1="3" y1="12" x2="3.01" y2="12"></line>
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
-            Tabel Antrean Pesanan (<code>OrderController@index</code> &amp; Real-Time Sync)
+            Tabel Antrean Pesanan Kiosk
           </h2>
-          <p>Daftar antrean pesanan dari tabel <code>orders</code> yang dikelola oleh <code>OrderController</code></p>
-        </div>
-
-        <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
-          <span>Controller: <strong>OrderController@index</strong></span>
+          <p>Kelola status cetakan, perbarui pesanan, dan cetak struk pengambilan pelanggan</p>
         </div>
       </div>
 
@@ -989,7 +891,7 @@ $hasValidationErrors = isset($errors) && $errors->any();
               <th>Opsi Cetak</th>
               <th style="width: 130px;">Total Biaya</th>
               <th style="width: 170px;">Status Pesanan</th>
-              <th style="width: 150px; text-align: center;">Aksi CRUD</th>
+              <th style="width: 150px; text-align: center;">Aksi</th>
             </tr>
           </thead>
           <tbody id="adminOrderTableBody">
@@ -1027,14 +929,14 @@ $hasValidationErrors = isset($errors) && $errors->any();
                 </td>
                 <td style="text-align: center;">
                   <div style="display:flex; gap:4px; justify-content:center; align-items:center;">
-                    <a href="admin.php?edit_id=<?= $order->id; ?>" class="btn-action" style="text-decoration:none; font-size:11px; padding:4px 8px;" title="Edit Data via OrderController@edit">Edit</a>
+                    <a href="admin.php?edit_id=<?= $order->id; ?>" class="btn-action" style="text-decoration:none; font-size:11px; padding:4px 8px;" title="Ubah rincian pesanan">Edit</a>
                     <button type="button" class="btn-action btn-action-print" onclick="printThermalReceipt('<?= addslashes($order->getId()); ?>', '<?= addslashes($order->getFileName()); ?>', '<?= addslashes($order->getPrintSpecs()); ?>', '<?= addslashes($order->getFormattedTotal()); ?>', '<?= addslashes($order->getTimestamp()); ?>')">
                       <span>Struk</span>
                     </button>
-                    <form action="admin.php" method="POST" style="display:inline;" onsubmit="return confirm('Hapus pesanan <?= addslashes($order->getId()); ?> dari database?');">
+                    <form action="admin.php" method="POST" style="display:inline;" onsubmit="return confirm('Hapus pesanan <?= addslashes($order->getId()); ?>?');">
                       <input type="hidden" name="_action" value="delete_order">
                       <input type="hidden" name="order_id" value="<?= $order->id; ?>">
-                      <button type="submit" class="btn-action btn-action-delete" title="Hapus dari Database (OrderController@destroy)">✕</button>
+                      <button type="submit" class="btn-action btn-action-delete" title="Hapus pesanan">✕</button>
                     </form>
                   </div>
                 </td>

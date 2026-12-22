@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portal Aplikasi Cetak Mandiri {{ $site_info['nama'] }} - Upload, Konfigurasi, & Ambil di Kiosk.">
-  <title>Cetak Dokumen Mandiri - {{ $site_info['nama'] }} (Laravel 9 + Database)</title>
+  <title>Cetak Dokumen Mandiri - {{ $site_info['nama'] }}</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
   <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -36,7 +36,7 @@
           <img src="assets/images/logo.svg" alt="Logo {{ $site_info['nama'] }}">
         </a>
         <span style="font-size: 11px; background: #ECFDF5; color: #065F46; padding: 4px 10px; border-radius: 999px; font-weight: 700; border: 1px solid #A7F3D0;">
-          ● Database Terkoneksi ({{ count($daftar_kiosk) }} Kiosk UMM)
+          ● {{ count($daftar_kiosk) }} Kiosk UMM Siap Digunakan
         </span>
       </div>
 
@@ -82,7 +82,7 @@
         <section class="step-panel active-panel" data-step="1">
           <header class="panel-header">
             <h2>Langkah 1: Unggah Dokumen Kamu</h2>
-            <p>Pilih file skripsi, tugas, atau makalah yang ingin kamu cetak dan simpan ke database kiosk.</p>
+            <p>Pilih file skripsi, tugas, atau makalah yang ingin kamu cetak di mesin kiosk.</p>
           </header>
 
           <label for="inputAppFile" class="dropzone-label" style="max-width: 100%;" id="boxUploadArea">
@@ -216,7 +216,7 @@
 
         <section class="step-panel" data-step="3">
           <header class="panel-header">
-            <h2>Langkah 3: Pilih Titik Mesin Kiosk Pengambilan (Database <code>kiosks</code>)</h2>
+            <h2>Langkah 3: Pilih Titik Mesin Kiosk Pengambilan</h2>
             <p>Pilih mesin printer kiosk terdekat yang paling nyaman untuk kamu ambil hasilnya.</p>
           </header>
 
@@ -255,7 +255,7 @@
         <section class="step-panel" data-step="4">
           <header class="panel-header">
             <h2>Langkah 4: Pembayaran Instan via QRIS</h2>
-            <p>Begitu pembayaran dikonfirmasi, pesanan otomatis disimpan ke tabel <code>orders</code> melalui <code>Order::create()</code>.</p>
+            <p>Begitu pembayaran dikonfirmasi, pesanan otomatis masuk ke antrean mesin kiosk pilihanmu.</p>
           </header>
 
           <div class="qris-card">
@@ -302,9 +302,9 @@
               </svg>
             </div>
 
-            <h2 style="font-size: 22px; font-weight: 900; color: #065F46; margin-bottom: 4px;">Pembayaran Sukses &amp; Tersimpan di Database!</h2>
+            <h2 style="font-size: 22px; font-weight: 900; color: #065F46; margin-bottom: 4px;">Pembayaran Berhasil &amp; Tiket Siap!</h2>
             <p style="font-size: 13px; color: var(--text-muted); max-width: 480px; margin: 0 auto;">
-              Data pesanan telah disimpan ke tabel <code>orders</code> menggunakan Eloquent ORM <code>Order::create()</code>.
+              Pesanan cetak kamu sudah diterima dan siap diambil di mesin kiosk pilihan.
             </p>
 
             <div class="ticket-code-display">
@@ -325,8 +325,8 @@
                 <strong style="color: #D97706;">{{ (int)$site_info['retensi_jam'] }} Jam (s.d. 19:45 WIB)</strong>
               </div>
               <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--text-muted);">Status Database:</span>
-                <strong style="color: #059669;">✓ Tersimpan di Tabel SQL <code>orders</code></strong>
+                <span style="color: var(--text-muted);">Status Pesanan:</span>
+                <strong style="color: #059669;">✓ Diterima &amp; Masuk Antrean Cetak</strong>
               </div>
             </div>
 
@@ -335,7 +335,7 @@
                 <span>Cetak Dokumen Lain</span>
               </button>
               <a href="admin.php" class="btn btn-cek" style="padding: 11px 20px;">
-                <span>Lihat di Dashboard Admin (Database)</span>
+                <span>Lihat Antrean di Panel Admin</span>
               </a>
               <a href="index.php" class="btn-back-home" style="padding: 11px 22px;">
                 <span>Kembali ke Beranda</span>
