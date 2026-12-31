@@ -1,17 +1,43 @@
 # Dependencies
-node_modules/
+/node_modules
+/vendor
+.venv/
+__pycache__/
 
-# Environment variables & secrets
+# Environment & Secrets
 .env
-.env.*
+.env.local
+.env.backup
+.env.production
 *.env
 
-# Logs
+# Laravel Storage & Database
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/database/*.sqlite
+/database/*.sqlite-journal
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+
+# Build Outputs & Binary Releases
+.next/
+dist/
+build/
+.expo/
+*.apk
+*.aab
+*.ipa
 *.log
 npm-debug.log*
+yarn-error.log*
 
-# OS & Editor files
+# OS & Editor Files
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/
+/.fleet
+/.idea
+/.vscode
