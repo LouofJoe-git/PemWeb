@@ -335,13 +335,13 @@
         </div>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a href="Week14/index.php" class="btn-doc" style="background: rgba(6, 182, 212, 0.18); border-color: rgba(6, 182, 212, 0.45); color: #38bdf8;">
+        <a href="Week14%20(FINAL)/index.php" class="btn-doc" style="background: rgba(6, 182, 212, 0.18); border-color: rgba(6, 182, 212, 0.45); color: #38bdf8;">
           Buka Beranda Terbaru &rarr;
         </a>
-        <a href="Week14/cetak.php" class="btn-doc" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
+        <a href="Week14%20(FINAL)/cetak.php" class="btn-doc" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
           Mulai Cetak Berkas &rarr;
         </a>
-        <a href="Week14/login.php" class="btn-doc" style="background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;">
+        <a href="Week14%20(FINAL)/login.php" class="btn-doc" style="background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;">
           Masuk Operator &rarr;
         </a>
       </div>
@@ -563,7 +563,7 @@
             <span class="tag">Ramah Pencarian</span>
           </div>
         </div>
-        <a href="Week14/index.php" class="btn-launch" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);">Buka Versi Terbaru &rarr;</a>
+        <a href="Week14%20(FINAL)/index.php" class="btn-launch" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);">Buka Versi Terbaru &rarr;</a>
       </div>
 
     </div>
@@ -573,10 +573,10 @@
       <h3>Akses Cepat Cepatik (Versi Terbaru)</h3>
       <p>Langsung masuk ke halaman yang kamu butuhkan:</p>
       <div class="doc-links">
-        <a href="Week14/index.php" class="btn-doc">Beranda Utama</a>
-        <a href="Week14/cetak.php" class="btn-doc">Cetak Dokumen &amp; Foto</a>
-        <a href="Week14/login.php" class="btn-doc">Masuk Operator</a>
-        <a href="Week14/admin.php" class="btn-doc">Panel Antrean Kiosk</a>
+        <a href="Week14%20(FINAL)/index.php" class="btn-doc">Beranda Utama</a>
+        <a href="Week14%20(FINAL)/cetak.php" class="btn-doc">Cetak Dokumen &amp; Foto</a>
+        <a href="Week14%20(FINAL)/login.php" class="btn-doc">Masuk Operator</a>
+        <a href="Week14%20(FINAL)/admin.php" class="btn-doc">Panel Antrean Kiosk</a>
       </div>
     </div>
 

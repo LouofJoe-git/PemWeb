@@ -1,17 +1,10 @@
-<?php
-/**
- * View: resources/views/admin/login.blade.php (Week 11)
- * Modul Frontend & JWT Integration (Zahra Zusseta Stiawan)
- * Portal Masuk Operator & Admin Kiosk terhubung langsung ke endpoint `POST /api/login` (AuthController -> JWT).
- */
-?>
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Halaman masuk khusus operator dan pengelola mesin kiosk Cepatik untuk memantau antrean cetak serta status ketersediaan kertas.">
+  <meta name="description" content="Halaman masuk khusus operator dan pengelola mesin kiosk Cepatik untuk memantau antrean cetak, pengantaran kampus, dan pesan pelanggan.">
   <meta name="robots" content="noindex, nofollow">
   <title>Masuk Operator &amp; Admin — Cepatik</title>
   <link rel="canonical" href="<?= htmlspecialchars(url('/login')); ?>">
@@ -24,12 +17,12 @@
 
   <script>
     window.LARAVEL_DB_KIOSKS = <?= json_encode($kiosks->map(fn($k) => [
-  'id' => $k->slug,
-  'nama' => $k->name,
-  'nama_lengkap' => $k->name,
-  'lokasi' => $k->location,
-  'status' => $k->is_online ? 'online' : 'offline',
-])->values()->all(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
+        'id' => $k->slug,
+        'nama' => $k->name,
+        'nama_lengkap' => $k->name,
+        'lokasi' => $k->location,
+        'status' => $k->is_online ? 'online' : 'offline',
+    ])->values()->all(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
   </script>
 
   <script src="db/database.js" defer></script>
@@ -37,15 +30,13 @@
 
 <body class="login-body">
 
-  <div class="login-hero-glow"></div>
-
   <header class="login-header-nav">
     <a href="index.php" class="logo" title="Kembali ke Beranda Cepatik">
-      <img src="assets/images/logo.svg" alt="Logo Cepatik — Layanan Cetak Mandiri" width="180" height="44" fetchpriority="high" decoding="async">
+      <img src="assets/images/logo.svg" alt="Logo Cepatik — Layanan Cetak Kampus" width="180" height="44" fetchpriority="high" decoding="async">
     </a>
 
     <a href="index.php" class="btn btn-cek" style="font-size: 12px; padding: 7px 16px;">
-      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
@@ -57,44 +48,26 @@
     <div class="login-card">
 
       <div class="login-card-head">
-        <div class="login-badge-pill">
-          <span class="status-dot"></span>
-          <span>Sistem Keamanan Kiosk</span>
-        </div>
-        <h1>Portal Operator &amp; Admin</h1>
-        <p>Masuk dengan akun operator atau Super Admin untuk mengelola antrean cetak kiosk</p>
+        <h1>Masuk Operator &amp; Admin</h1>
+        <p>Gunakan akun operator atau admin untuk mengelola antrean cetak, pengantaran kampus, dan pesan pelanggan.</p>
       </div>
 
-      <!-- Alert Pesan Kesalahan -->
       <div id="loginErrorAlert" class="login-alert-error" role="alert" style="display: none;">
-        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2.5">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-        </svg>
         <span id="loginErrorText">Email atau kata sandi tidak valid.</span>
       </div>
 
-      <!-- Form Login JWT -->
       <form id="formAdminLogin" class="login-form">
 
         <div class="form-field">
           <label for="selectKioskLocation" class="form-label">
-            <span>Lokasi Penugasan / Peran Kiosk</span>
-            <span style="font-size: 11px; color: var(--primary); font-weight: 600;">Wajib Dipilih</span>
+            <span>Lokasi Penugasan</span>
           </label>
           <div class="form-input-wrap">
-            <svg class="icon form-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <select id="selectKioskLocation" class="form-select-control" required>
-              <option value="all" selected>⭐ Super Admin (Semua Lokasi Kiosk)</option>
+            <select id="selectKioskLocation" class="form-select-control" required style="padding-left: 14px;">
+              <option value="all" selected>Super Admin (Semua Lokasi Kiosk)</option>
               <?php foreach ($kiosks as $kiosk): ?>
               <option value="<?= htmlspecialchars($kiosk->slug); ?>">
-                📍 <?= htmlspecialchars($kiosk->kiosk_code); ?> - <?= htmlspecialchars($kiosk->name); ?>
+                <?= htmlspecialchars($kiosk->kiosk_code); ?> — <?= htmlspecialchars($kiosk->name); ?>
               </option>
               <?php endforeach; ?>
             </select>
@@ -106,33 +79,18 @@
             <span>Email Operator / Admin</span>
           </label>
           <div class="form-input-wrap">
-            <svg class="icon form-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.2">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            <input type="email" id="inputEmail" class="form-input-control" placeholder="admin@cepatik.id"
-              value="admin@cepatik.id" required autocomplete="email">
+            <input type="email" id="inputEmail" class="form-input-control" placeholder="admin@cepatik.id" value="admin@cepatik.id" required autocomplete="email" style="padding-left: 14px;">
           </div>
         </div>
 
         <div class="form-field">
           <label for="inputPassword" class="form-label">
             <span>Kata Sandi</span>
-            <span style="font-size: 11px; color: var(--text-muted);">Default: cepatik2026</span>
           </label>
           <div class="form-input-wrap">
-            <svg class="icon form-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <input type="password" id="inputPassword" class="form-input-control" placeholder="Masukkan kata sandi..."
-              value="cepatik2026" required autocomplete="current-password">
-            <button type="button" class="btn-toggle-password" id="btnTogglePassword"
-              title="Lihat/Sembunyikan kata sandi">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
+            <input type="password" id="inputPassword" class="form-input-control" placeholder="Masukkan kata sandi" value="cepatik2026" required autocomplete="current-password" style="padding-left: 14px;">
+            <button type="button" class="btn-toggle-password" id="btnTogglePassword" title="Lihat atau sembunyikan kata sandi">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
               </svg>
@@ -143,33 +101,25 @@
         <div class="login-options-row">
           <label class="remember-checkbox">
             <input type="checkbox" id="checkRemember" checked>
-            <span>Ingat sesi saya di peramban ini</span>
+            <span>Ingat sesi di peramban ini</span>
           </label>
-          <span style="color: var(--text-muted); font-size: 11px;">Koneksi Terenkripsi</span>
         </div>
 
         <button type="submit" class="btn-login-submit" id="btnLoginSubmit">
-          <span>Masuk ke Panel Kontrol</span>
-          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2.5">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
+          <span>Masuk ke Panel Operasional</span>
         </button>
 
       </form>
 
-      <!-- Pintasan Login Cepat -->
       <div class="login-demo-box">
-        <div class="login-demo-title">Pintasan Masuk Cepat Operator</div>
+        <div class="login-demo-title">Pintasan Akun Pengujian</div>
         <div class="login-demo-grid">
           <button type="button" class="btn-demo-quick" onclick="quickLogin('all', 'admin@cepatik.id', 'cepatik2026')">
-            <span>👑 Super Admin</span>
-            <small>Akses Seluruh Titik Kiosk</small>
+            <span>Super Admin</span>
+            <small>Seluruh Titik Kiosk</small>
           </button>
-          <button type="button" class="btn-demo-quick"
-            onclick="quickLogin('umm_perpus', 'operator@cepatik.id', 'cepatik2026')">
-            <span>📍 Operator Perpus UMM</span>
+          <button type="button" class="btn-demo-quick" onclick="quickLogin('umm_perpus', 'operator@cepatik.id', 'cepatik2026')">
+            <span>Operator Perpus UMM</span>
             <small>Perpustakaan Pusat Lt. 1</small>
           </button>
         </div>
@@ -179,13 +129,17 @@
   </main>
 
   <footer class="login-footer-text">
-    © 2026 PT Cepatik Teknologi Nusantara · Sistem Self-Service Kiosk Terdistribusi 24/7
+    © 2026 Cepatik Kampus UMM · Panel Operasional Kiosk
   </footer>
 
   <script>
     function getApiBase() {
       const loc = window.location;
-      if (loc.pathname.toLowerCase().indexOf('/week14/') !== -1) {
+      const lower = decodeURIComponent(loc.pathname).toLowerCase();
+      if (lower.indexOf('/week14 (final)/') !== -1) {
+        return `${loc.protocol}//${loc.hostname}:${loc.port || '8000'}/Week14%20(FINAL)/api`;
+      }
+      if (lower.indexOf('/week14/') !== -1) {
         return `${loc.protocol}//${loc.hostname}:${loc.port || '8000'}/Week14/api`;
       }
       if (loc.port && loc.port !== '8000') {
@@ -203,7 +157,7 @@
     }
 
     function getKioskTitle(kioskId) {
-      if (kioskId === 'all') return 'Semua Titik Kampus (Pusat)';
+      if (kioskId === 'all') return 'Semua Titik Kampus';
       if (window.CepatikDB) {
         const found = window.CepatikDB.getKiosks().find(k => k.id === kioskId);
         if (found) return found.nama_lengkap || found.nama;
@@ -227,7 +181,7 @@
       if (loginErrorAlert) loginErrorAlert.style.display = 'none';
       if (btnSubmit) {
         btnSubmit.disabled = true;
-        btnSubmit.innerHTML = '<span>⏳ Memverifikasi Akun...</span>';
+        btnSubmit.innerHTML = '<span>Memverifikasi Akun...</span>';
       }
 
       try {
@@ -249,20 +203,21 @@
           }
           if (btnSubmit) {
             btnSubmit.disabled = false;
-            btnSubmit.innerHTML = '<span>Masuk ke Panel Kontrol</span>';
+            btnSubmit.innerHTML = '<span>Masuk ke Panel Operasional</span>';
           }
           return;
         }
 
         const user = data.user || {};
-        const selectedKiosk = kioskId || user.kiosk_slug || 'all';
+        const isSuperAdmin = String(user.role || '').toLowerCase().indexOf('super') !== -1;
+        const selectedKiosk = isSuperAdmin ? (kioskId || 'all') : (user.kiosk_slug || kioskId || 'umm_perpus');
         const kioskTitle = getKioskTitle(selectedKiosk);
 
         const sessionData = {
           isLoggedIn: true,
           username: user.email || email,
-          nama: user.name || 'Admin Pusat Cepatik',
-          displayName: user.name || 'Admin Pusat Cepatik',
+          nama: user.name || 'Admin Cepatik',
+          displayName: user.name || 'Admin Cepatik',
           role: user.role || 'Super Admin',
           kioskId: selectedKiosk,
           kioskName: kioskTitle,
@@ -280,11 +235,11 @@
             localStorage.removeItem('cepatik_admin_session');
             localStorage.removeItem('cepatik_jwt_token');
           }
-        } catch (err) { }
+        } catch (err) {}
 
         setTimeout(function () {
           window.location.href = getAdminPageUrl();
-        }, 350);
+        }, 250);
       } catch (err) {
         if (loginErrorAlert) {
           loginErrorAlert.style.display = 'flex';
@@ -292,7 +247,7 @@
         }
         if (btnSubmit) {
           btnSubmit.disabled = false;
-          btnSubmit.innerHTML = '<span>Masuk ke Panel Kontrol</span>';
+          btnSubmit.innerHTML = '<span>Masuk ke Panel Operasional</span>';
         }
       }
     }
@@ -309,12 +264,15 @@
       });
     }
 
-    function quickLogin(kioskId, email, password) {
-      document.getElementById('selectKioskLocation').value = kioskId;
-      document.getElementById('inputEmail').value = email;
-      document.getElementById('inputPassword').value = password;
+    window.quickLogin = function (kioskId, email, password) {
+      const sel = document.getElementById('selectKioskLocation');
+      const em = document.getElementById('inputEmail');
+      const pw = document.getElementById('inputPassword');
+      if (sel) sel.value = kioskId;
+      if (em) em.value = email;
+      if (pw) pw.value = password;
       processJwtLogin(kioskId, email, password, true);
-    }
+    };
   </script>
 
 </body>

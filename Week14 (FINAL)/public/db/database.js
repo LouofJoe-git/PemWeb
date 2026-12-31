@@ -1,17 +1,9 @@
-/**
- * Week9/public/db/database.js - Cepatik Database Bridge Layer (Laravel 9 + Eloquent ORM + SQLite/MySQL)
- *
- * Seluruh data antrean pesanan (orders) dan unit mesin (kiosks) berasal 100% dari Database SQL Laravel
- * melalui Eloquent ORM (`App\Models\Order` & `App\Models\Kiosk`) tanpa data hard-code di sisi klien.
- * Setiap operasi CRUD (CREATE, READ, UPDATE, DELETE) langsung disimpan secara permanen ke database server.
- */
 (function (window) {
   'use strict';
 
   const STORAGE_KEY = 'cepatik_orders_laravel_db';
   const EVENT_NAME = 'cepatik:db_updated';
 
-  // State antrean yang dihidrasi langsung dari Eloquent ORM (window.LARAVEL_DB_ORDERS)
   let dbOrders = Array.isArray(window.LARAVEL_DB_ORDERS) ? [...window.LARAVEL_DB_ORDERS] : null;
   let dbKiosks = Array.isArray(window.LARAVEL_DB_KIOSKS) ? [...window.LARAVEL_DB_KIOSKS] : [];
 
@@ -21,9 +13,6 @@
     } catch (e) {}
   }
 
-  /**
-   * Kirim perubahan CRUD ke Backend Laravel (AdminController / CetakController -> Eloquent ORM)
-   */
   function syncToLaravelBackend(payload) {
     try {
       if (typeof fetch !== 'function') return Promise.resolve(null);
@@ -43,9 +32,7 @@
   }
 
   const CepatikDB = {
-    /**
-     * READ: Ambil seluruh pesanan dari Database Laravel (diinjeksikan melalui Eloquent Order::all())
-     */
+
     getOrders: function () {
       if (Array.isArray(dbOrders)) {
         return [...dbOrders];
@@ -74,9 +61,6 @@
       } catch (e) {}
     },
 
-    /**
-     * CREATE: Simpan pesanan baru ke tabel `orders` di Database Laravel (Order::create)
-     */
     addOrder: function (order) {
       const orders = this.getOrders();
       orders.unshift(order);
@@ -90,9 +74,6 @@
       return order;
     },
 
-    /**
-     * UPDATE: Ubah status pesanan di tabel `orders` Database Laravel (Order::find()->update)
-     */
     updateOrderStatus: function (orderId, newStatus) {
       const orders = this.getOrders();
       const idx = orders.findIndex(function (o) { return (o.id || o.tiket) === orderId; });
@@ -127,9 +108,6 @@
       return null;
     },
 
-    /**
-     * UPDATE: Jalankan kebijakan Zero Data Retention pada tabel `orders` Database Laravel
-     */
     purgeCompletedFiles: function () {
       const orders = this.getOrders();
       let purgedCount = 0;
@@ -163,9 +141,6 @@
       return purgedCount;
     },
 
-    /**
-     * DELETE: Hapus pesanan secara permanen dari tabel `orders` Database Laravel (Order::find()->delete)
-     */
     deleteOrder: function (orderId) {
       let orders = this.getOrders();
       const initialLength = orders.length;
@@ -185,9 +160,6 @@
       return false;
     },
 
-    /**
-     * READ ONE: Cari 1 pesanan berdasarkan kode tiket atau PIN dari data Database Laravel
-     */
     findOrderByTicket: function (query) {
       if (!query) return null;
       const q = String(query).trim().toUpperCase().replace(/^#/, '');
@@ -201,9 +173,6 @@
       }) || null;
     },
 
-    /**
-     * READ KIOSKS: Ambil daftar mesin kiosk dari Database Laravel (Kiosk::all())
-     */
     getKiosks: function () {
       return [...dbKiosks];
     },
